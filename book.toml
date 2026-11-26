@@ -1,0 +1,18 @@
+[book]
+title = "Breadbox Manual"
+authors = ["Devstand"]
+description = "User manual for breadbox v0.1.0"
+language = "en"
+src = "src"
+
+[build]
+build-dir = "book"
+create-missing = false
+
+[output.html]
+site-url = "https://breadbox.iamdevstand.com/"
+git-repository-url = "https://github.com/iamdevstand/breadbox-book"
+smart-punctuation = false
+
+[output.html.search]
+enable = true

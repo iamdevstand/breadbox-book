@@ -2,14 +2,9 @@
 
 These options work before or after the command:
 
-```sh
-./build.sh --project-root .. build
-./build.sh build --project-root ..
-```
-
-```bat
-build.bat --project-root .. build
-build.bat build --project-root ..
+```text
+breadbox --project-root .. build
+breadbox build --project-root ..
 ```
 
 | Option | Default | Description |

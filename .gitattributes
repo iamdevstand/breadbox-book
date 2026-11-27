@@ -1,1 +1,3 @@
 * text=auto eol=lf
+*.md linguist-detectable
+scripts/check-links.py -linguist-detectable

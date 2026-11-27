@@ -1,4 +1,38 @@
 # Summary
 
 - [Introduction](index.md)
-- [Global options](cli/global-options.md)
+
+# Getting started
+
+- [Getting started](getting-started.md)
+- [Worked example](worked-example.md)
+
+# CLI reference
+
+- [Overview](cli/index.md)
+  - [Global options](cli/global-options.md)
+  - [breadbox build](cli/build.md)
+  - [breadbox doctor](cli/doctor.md)
+  - [breadbox info](cli/info.md)
+  - [breadbox init](cli/init.md)
+
+# Configuration
+
+- [Overview](configuration/index.md)
+  - [Root keys](configuration/root.md)
+  - [Components](configuration/components.md)
+    - [License](configuration/components/license.md)
+    - [Browser registration](configuration/components/browser-registration.md)
+  - [Linux desktop and icons](configuration/linux.md)
+  - [Install files](configuration/install.md)
+  - [Format sections](configuration/formats.md)
+  - [Interpolation](configuration/interpolation.md)
+
+# Formats
+
+- [Overview](formats/index.md)
+  - [raw](formats/raw.md)
+  - [deb](formats/deb.md)
+  - [pkg](formats/pkg.md)
+  - [rpm](formats/rpm.md)
+  - [appimage](formats/appimage.md)

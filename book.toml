@@ -1,7 +1,7 @@
 [book]
 title = "Breadbox Manual"
 authors = ["Devstand"]
-description = "User manual for breadbox v0.1.0"
+description = "User manual for breadbox"
 language = "en"
 src = "src"
 

@@ -1,6 +1,6 @@
 # breadbox-book
 
-Source for the Breadbox Manual, an mdBook for breadbox v0.1.0.
+Source for the Breadbox Manual.
 
 ## Requirements
 

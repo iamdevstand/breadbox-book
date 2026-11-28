@@ -37,3 +37,7 @@
   - [pkg](formats/pkg.md)
   - [rpm](formats/rpm.md)
   - [appimage](formats/appimage.md)
+
+-----------
+
+[Third-party notices](licenses.md)

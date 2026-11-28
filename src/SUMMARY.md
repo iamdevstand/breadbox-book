@@ -15,6 +15,7 @@
   - [breadbox doctor](cli/doctor.md)
   - [breadbox info](cli/info.md)
   - [breadbox init](cli/init.md)
+  - [breadbox completions](cli/completions.md)
 
 # Configuration
 

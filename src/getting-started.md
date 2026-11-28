@@ -29,6 +29,9 @@ breadbox --version
 If your shell cannot find `breadbox`, add Cargo's bin directory to your `PATH`. It is usually
 `~/.cargo/bin` on Unix and `%USERPROFILE%\.cargo\bin` on Windows.
 
+Shell completions are optional. For example, run `breadbox completions bash --install` for Bash. See
+[breadbox completions](cli/completions.md) for other shells and custom locations.
+
 This installs Breadbox for your user account. The examples in this book call that installed command.
 
 ## Create the config

@@ -11,6 +11,7 @@ breadbox help [COMMAND]
 | `doctor` | Check host dependencies for selected formats. |
 | `info` | Print resolved project metadata and paths. |
 | `init` | Create `breadbox.toml`. |
+| `completions` | Generate shell completion scripts. |
 
 Use `-h`/`--help` for command help, `-V`/`--version` for the version and `help [COMMAND]` for help
 with a specific command.
@@ -30,3 +31,4 @@ If you interrupt a `build` with Ctrl+C, breadbox prints `interrupted: stopped` a
 - [breadbox doctor](doctor.md) checks host tools.
 - [breadbox info](info.md) prints resolved project metadata and paths.
 - [breadbox init](init.md) writes the versioned config and can add optional launchers.
+- [breadbox completions](completions.md) prints completion scripts for common shells.

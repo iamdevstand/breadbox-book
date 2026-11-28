@@ -1,31 +1,13 @@
 # rpm
 
-`rpm` builds an RPM package with `rpmbuild`. It is available only on Linux.
-
-## Host tools
-
-| Tool | Install hint |
-| --- | --- |
-| `rpmbuild` | Install `rpm-build` or `rpm-tools`. |
-
-Common install commands:
-
-| Distro | Command |
-| --- | --- |
-| Fedora/RHEL | `sudo dnf install rpm-build` |
-| Debian/Ubuntu | `sudo apt install rpm` |
-| Arch | `sudo pacman -S rpm-tools` |
-
-Check with:
-
-```text
-breadbox doctor --format rpm
-```
+`rpm` builds an RPM package with `rpmbuild`. It is available only on Linux. See the
+[format overview](index.md) for tools and architecture names.
 
 ## `Cargo.toml` requirements
 
 | Field | Requirement |
 | --- | --- |
+| `package.name` | ASCII letters are lowercased. `_` becomes `-`. Use letters, digits, `.`, `+` and `-`. The first character is a letter or digit. |
 | `package.description` | Required and single-line. Used as `Summary:`. |
 | `package.license` | Required and single-line. |
 | `package.authors[0]` | Optional. Used as `Vendor:`. |
@@ -33,9 +15,15 @@ breadbox doctor --format rpm
 
 ## Config
 
-`rpm` requires the root keys `identifier`, `description-long` and `categories`. You can also set:
+Set the shared Linux fields in `[linux]` as shown in
+[Linux desktop and icons](../configuration/linux.md), then add options under `[formats.rpm]`.
+
+| Option | Default | Description |
+| --- | --- | --- |
+| `extra-requires` | `[]` | Extra `Requires:` lines. Keep entries on one line. |
 
 ```toml
+[linux]
 identifier = "com.example.myapp"
 description-long = "Example desktop application"
 categories = "Utility"
@@ -44,41 +32,14 @@ categories = "Utility"
 extra-requires = ["bash", "ca-certificates"]
 ```
 
-Breadbox trims `extra-requires` entries, ignores blanks and writes them as `Requires:` lines. It
-rejects line feeds and carriage returns in the remaining values.
+Install-file roles control the generated file list. See [Install files](../configuration/install.md).
 
-Roles control the generated `%files` section:
+## Version and output
 
-| Role | RPM directive |
-| --- | --- |
-| `license`, `copyright` | `%license` |
-| `doc` | `%doc` |
-| `config` | `%config(noreplace)` |
-| `data` under `/usr/share/licenses/` | `%license` |
-| Other `data` | Plain path |
+The Cargo version becomes the RPM version. A suffix after the first `-` becomes the release:
+`0.1.0-beta.1` produces version `0.1.0` and release `0.beta.1`. Without a suffix, the release is `1`.
+`rpmbuild` chooses the exact filename, including any `.<dist>.` part:
 
-## Version and release
-
-Breadbox splits the Cargo version at the first `-`. The base becomes the RPM version. The remainder
-becomes release `0.<remainder>`. Without a `-`, the release is `1`. Breadbox normalizes unsupported
-characters in each part to `.`. Repeated separators collapse. Leading or trailing separators are
-trimmed.
-
-For example, version `0.1.0-beta.1` produces RPM version `0.1.0` and release `0.beta.1`.
-
-## Package layout and output
-
-Breadbox creates an `rpmbuild` tree in the temporary build directory, places the binary, desktop
-file, icons, the configured license component and install files there, writes a spec file and runs
-`rpmbuild -bb`. The RPM
-name comes from `rpmbuild`, so the exact `.<dist>.` part depends on the build host. Breadbox copies
-the finished package to `--out-dir`.
-
-Architecture mapping:
-
-| Breadbox arch | RPM arch |
-| --- | --- |
-| `x86` | `i686` |
-| `x86_64` | `x86_64` |
-| `arm` | `armv7hl` |
-| `aarch64` | `aarch64` |
+```text
+myapp-0.1.0-1.<dist>.x86_64.rpm
+```

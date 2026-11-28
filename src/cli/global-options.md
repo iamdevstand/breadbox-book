@@ -17,9 +17,9 @@ breadbox build --project-root ..
 
 | Path | Resolution |
 | --- | --- |
-| Project root | `--project-root`, or the current directory. Resolved to a full path. |
-| Cargo manifest | `--manifest-path`, or `Cargo.toml` in the project root. Relative paths use the project root. Resolved to a full path. |
-| Config | `--config`, or `breadbox.toml` in the project root if that file exists. Relative paths use the project root. Resolved to a full path. |
+| Project root | `--project-root` or the current directory. Resolved to a full path. |
+| Cargo manifest | `--manifest-path` or `Cargo.toml` in the project root. Relative paths use the project root. Resolved to a full path. |
+| Config | `--config` or `breadbox.toml` in the project root if that file exists. Relative paths use the project root. Resolved to a full path. |
 
 An explicit `--config` path must exist. If you pass no config option and `breadbox.toml` is absent,
 breadbox uses built-in defaults.

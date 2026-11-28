@@ -16,20 +16,20 @@ breadbox info --profile dev
 
 | Field | Meaning |
 | --- | --- |
-| `app` | `app-name` from config, or the package name. |
+| `app` | `app-name` from config or the package name. |
 | `package` | Package name from your `Cargo.toml`. |
 | `version` | Package version. |
 | `bin` | Selected binary target name. |
 | `source` | Path to the binary's source file. |
-| `run` | `package.default-run`, or `<none>`. |
-| `features` | Enabled default features, or `<none>`. |
-| `requires` | Binary `required-features`, or `<none>`. |
-| `arch` | Detected architecture: `x86`, `x86_64`, `arm`, or `aarch64`. |
+| `run` | `package.default-run` or `<none>`. |
+| `features` | Enabled default features or `<none>`. |
+| `requires` | Binary `required-features` or `<none>`. |
+| `arch` | Detected architecture: `x86`, `x86_64`, `arm` or `aarch64`. |
 | `profile` | Value of `--profile`. |
-| `formats` | All formats supported by this CLI, sorted. |
+| `formats` | Formats supported by this host, sorted. |
 | `root` | Absolute project root. |
 | `manifest` | Absolute path to your `Cargo.toml`. |
-| `config` | Absolute config path, or `<none>`. |
+| `config` | Absolute config path or `<none>`. |
 | `workspace` | Cargo workspace root. |
 | `out` | Output directory. |
 | `target` | Cargo target directory. |

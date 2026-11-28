@@ -1,27 +1,17 @@
 # Install files
 
-You can add extra files under `[install.linux.files.<id>]`, where `<id>` is any identifier you
-choose. `[install.linux]` accepts only `files`. Other `[install.<target>]` tables are rejected.
-When no selected format supports Linux install files, breadbox warns that `[install.linux]` is unused
-and still validates its entries. It does not copy the files.
+Add extra files under `[install.linux.files.<id>]`, where `<id>` is any identifier you choose.
 
-## Keys
+| Key | Type | Default | Description |
+| --- | --- | --- | --- |
+| `source` | string | Required | File or directory to copy. Relative paths use the project root. |
+| `destination` | string | Required | Absolute virtual package path. Cannot contain `..`. |
+| `recursive` | bool | `false` | Copy a directory recursively. Directory sources are always recursive. |
+| `role` | enum | `data` | `data`, `license`, `copyright`, `doc` or `config`. |
+| `mode` | string | None | Octal mode with an optional `0o` prefix, up to `0o7777`. Files only. |
+| `formats` | array of strings | All applicable | Restrict the file to the listed formats. |
 
-| Key | Type | Default | Required | Description |
-| --- | --- | --- | --- | --- |
-| `source` | string | None | Yes | File or directory to copy. Relative paths resolve against the project root. |
-| `destination` | string | None | Yes | Absolute virtual package path. Must not contain `..`. |
-| `recursive` | bool | `false` | No | Copy a directory recursively. Directory sources are always recursive. |
-| `base` | string | None | No | If set, must be `app`. |
-| `role` | enum | `data` | No | `data`, `license`, `copyright`, `doc`, or `config`. |
-| `mode` | string | None | No | Octal mode with an optional `0o` prefix. At most `0o7777`. Not allowed with `recursive`. |
-| `formats` | array of strings | None | No | Restrict the file to the listed formats. |
-
-`recursive = true` on a file source is an error. You cannot combine `mode` with `recursive`. Breadbox
-sets file permissions on Unix only.
-
-Destinations must be absolute. Breadbox removes the leading `/` when it places files in the
-package root:
+Breadbox removes the leading `/` from `destination` when it places the file in the package:
 
 ```text
 destination = "/usr/share/myapp/data.txt"  ->  usr/share/myapp/data.txt
@@ -39,14 +29,6 @@ destination = "/usr/share/myapp/data.txt"  ->  usr/share/myapp/data.txt
 
 In rpm, data files installed below `/usr/share/licenses/` are also written as `%license`.
 
-## `formats` filter
-
-When you omit `formats`, breadbox includes the file in every format that supports
-`[install.linux]`. When you set it, each name must be a format available in your breadbox build that
-supports the target. An empty filter is an error. An empty entry inside the filter is also an error.
-Names are case-sensitive, duplicates are collapsed, and breadbox skips the file if none of the listed
-formats is selected for the build.
-
 ## Examples
 
 ```toml
@@ -63,5 +45,5 @@ destination = "/usr/share/myapp/resources"
 recursive = true
 ```
 
-Breadbox joins relative `source` paths to the project root and uses absolute `source` paths as
-written.
+When you omit `formats`, Breadbox includes the file in every selected format that supports Linux
+install files. When you set it, only the listed formats receive the file.

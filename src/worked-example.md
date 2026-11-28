@@ -1,7 +1,7 @@
 # Worked example
 
-This chapter builds a small Linux app from a fresh project. By the end, `dist/` contains an artifact
-for each supported Linux format that builds.
+This chapter builds a small Linux app for all five formats on a Linux host. By the end, `dist/`
+contains one artifact per format.
 
 This chapter uses the installed CLI from [Getting started](getting-started.md).
 
@@ -21,7 +21,7 @@ my-app/
 └── README.md
 ```
 
-## Your `Cargo.toml`
+## `Cargo.toml`
 
 ```toml
 [package]
@@ -34,27 +34,20 @@ authors = ["Example Dev <dev@example.com>"]
 repository = "https://example.com/myapp"
 ```
 
-The description and first author are needed for `deb`. `pkg` also needs a license plus a convertible
-package name and version. `rpm` needs a description and license. Because the package has one binary,
-you do not need `package.default-run`.
-
-## Create the config
-
-Install Breadbox as shown in [Getting started](getting-started.md), then run `init` from the project
-root:
-
-```text
-breadbox init
-```
-
-`init` writes a `breadbox.toml` that records the installed CLI version. Keep that generated line.
-Replace the rest of the file with the config below. Use `--force-config` if you need to overwrite an
-existing file.
+All three package formats need a convertible package name and `pkg` needs a convertible version. The
+description and first author are needed for `deb`. `pkg` also needs a license and `rpm` needs a
+description and license. Because the package has one binary, you do not need `package.default-run`.
 
 ## `breadbox.toml`
 
+Install Breadbox as shown in [Getting started](getting-started.md), then run `init` from the project
+root. Keep the generated version line and add the settings below:
+
 ```toml
+breadbox-version = "0.0.1-alpha.1"
 app-name = "My App"
+
+[linux]
 identifier = "com.example.myapp"
 description-long = "Example desktop application with a small settings window"
 categories = "Utility"
@@ -82,23 +75,25 @@ extra-requires = ["ca-certificates"]
 extra-depends = ["ca-certificates"]
 ```
 
-The icon is needed by `appimage`. Breadbox also stages it for the other Linux formats. The default
-desktop entry uses the identifier as its `Icon=` value. Breadbox places the license where each format
-expects it and installs the README only for the three package formats.
+The icon is needed by `appimage`. With the default desktop file, it also gives `deb`, `pkg` and `rpm`
+a non-empty `Icon=` value. The license is placed where each format expects it and the README is
+installed only for the three package formats. Use `--force-config` if you need to overwrite an
+existing config.
 
 ## Check, inspect and build
 
+Formats must be selected explicitly:
+
 ```text
-breadbox doctor
+breadbox doctor --format raw,deb,pkg,rpm,appimage
 breadbox info
-breadbox build --dry-run
-breadbox build
+breadbox build --format raw,deb,pkg,rpm,appimage --dry-run
+breadbox build --format raw,deb,pkg,rpm,appimage
 ```
 
-`doctor` checks `cargo` and the tools for all five formats selected by default on Linux.
-`--dry-run` checks that Cargo is available, validates the manifest and config, prints the resolved
-summary and exits. The final `build` compiles the binary and writes an artifact for each format that
-succeeds.
+`doctor` checks the tools listed in the [format overview](formats/index.md). `--dry-run` resolves and
+validates the project, prints the summary and exits. The final build compiles the binary and writes
+an artifact for each format that succeeds.
 
 ## Resulting `dist/`
 
@@ -119,7 +114,5 @@ Exact naming rules are in the [format guides](formats/index.md).
 ## Next steps
 
 - Add [install files](configuration/install.md) for data your app needs at runtime.
-- Add [extra dependencies](configuration/formats.md) for `deb` when `dpkg-shlibdeps` does not find
-  everything your app needs.
-- Use [interpolation](configuration/interpolation.md) to avoid repeating the version or package
-  name in your config.
+- Add [extra dependencies](configuration/formats.md) when shared-library detection misses something.
+- Use [interpolation](configuration/interpolation.md) to avoid repeating the version or package name.

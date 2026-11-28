@@ -1,26 +1,27 @@
 # Interpolation
 
-Breadbox reads the config file chosen for the build, then expands `${namespace:key}` tokens in string
-values before it applies the config. Strings inside arrays and tables are expanded too. Other scalar
-types are left alone. Interpolation cannot add or change TOML keys.
+String values in `breadbox.toml` can contain `${namespace:key}` tokens. Arrays and tables are
+searched too. Tokens are expanded before Breadbox applies the config, so you can avoid repeating
+values from Cargo or from the config itself.
 
-The recognized namespaces are `config`, `manifest`, and `build`. Breadbox copies tokens from other
-namespaces as written. A recognized token that never closes is an error.
+| Namespace | Source |
+| --- | --- |
+| `config` | A dotted path into the original config. |
+| `manifest` | Fields from your `Cargo.toml` and selected binary. |
+| `build` | Resolved project and build paths. |
 
 ## `${config:...}`
 
-A dotted path into the original, pre-expansion config. Breadbox recursively expands referenced
-strings. It converts integers, floats, booleans, and datetimes to strings. Arrays and tables are
-errors. Breadbox detects and reports cycles.
+Use a dotted path into the config. Referenced values must be strings or scalar values that can be
+written as text.
 
 ```toml
-categories = "Utility"
-description-long = "${config:categories} application"
+[linux]
+categories = "Utility;Development;"
+description-long = "${config:linux.categories} application"
 ```
 
 ## `${manifest:...}`
-
-Fields from your package in Cargo.
 
 | Field | Description |
 | --- | --- |
@@ -38,11 +39,12 @@ Fields from your package in Cargo.
 | `workspace-root` | Cargo workspace root. |
 | `target-directory` | Cargo target directory. |
 
-List fields accept a `.N` suffix for a single element, for example `${manifest:authors.0}`.
-Indexing a scalar, or requesting a missing optional field or index, is an error.
+List fields accept a `.N` suffix for one element, for example `${manifest:authors.0}`.
 
 ```toml
 app-name = "${manifest:package-name} (${manifest:version})"
+
+[linux]
 identifier = "com.example.${manifest:package-name}"
 description-long = "${manifest:description}"
 ```
@@ -51,13 +53,11 @@ description-long = "${manifest:description}"
 
 | Field | Description |
 | --- | --- |
-| `arch` | `x86`, `x86_64`, `arm`, or `aarch64`. |
+| `arch` | `x86`, `x86_64`, `arm` or `aarch64`. |
 | `profile` | Cargo profile supplied to `build` or `info`. |
 | `project-root` | Absolute project root. |
 | `out-dir` | Resolved output directory. |
 | `binary-path` | Resolved application binary path. |
-
-Breadbox turns paths into text. Invalid UTF-8 bytes become replacement characters.
 
 ```toml
 [install.linux.files.icon]

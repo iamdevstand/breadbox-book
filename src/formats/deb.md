@@ -1,82 +1,45 @@
 # deb
 
-`deb` builds a Debian package with `dpkg-deb` and uses `dpkg-shlibdeps` to find dependencies for ELF
-files. It is available only on Linux.
-
-## Host tools
-
-| Tool | Install hint |
-| --- | --- |
-| `dpkg-shlibdeps` | Install `dpkg-dev` on a dpkg-based system. |
-| `dpkg-deb` | Install `dpkg` on a dpkg-based system. |
-
-Common install commands:
-
-| Distro | Command |
-| --- | --- |
-| Debian/Ubuntu | `sudo apt install dpkg-dev dpkg` |
-| Arch | `sudo pacman -S dpkg` |
-| Fedora/RHEL | `sudo dnf install dpkg dpkg-devel` |
-
-Check with:
-
-```text
-breadbox doctor --format deb
-```
+`deb` builds a Debian package. It is available only on Linux and needs `dpkg-deb`. By default it also
+uses `dpkg-shlibdeps` to find dependencies. See the [format overview](index.md) for tools and
+architecture names.
 
 ## `Cargo.toml` requirements
 
 | Field | Requirement |
 | --- | --- |
-| `package.name` | Must convert to a Debian package name. ASCII letters are lowercased and `_` becomes `-`. Use letters, digits, `.`, `+` and `-`. The first character is a letter or digit. At least two characters. |
+| `package.name` | Converts to a Debian package name. Use letters, digits, `.`, `+` and `-`. `_` becomes `-`. The first character is a letter or digit. The name needs at least two characters. |
 | `package.description` | Required and single-line. |
 | `package.authors[0]` | Required. Used as maintainer. |
 | `package.repository` | Optional single-line homepage. |
 
 ## Config
 
-`deb` requires the root keys `identifier`, `description-long` and `categories`. You can also set:
+Set the shared Linux fields in `[linux]` as shown in
+[Linux desktop and icons](../configuration/linux.md), then add options under `[formats.deb]`.
+
+| Option | Default | Description |
+| --- | --- | --- |
+| `extra-depends` | `[]` | Extra `Depends:` clauses. Entries are added after the results from `dpkg-shlibdeps`. Keep entries on one line. |
+| `shlibdeps` | `true` | Run `dpkg-shlibdeps`. Set `false` to supply all dependencies yourself. This also removes the tool from [`breadbox doctor`](../cli/doctor.md). |
 
 ```toml
+[linux]
 identifier = "com.example.myapp"
 description-long = "Example desktop application"
 categories = "Utility"
-
-[linux.icons]
-scalable = "icons/myapp.svg"
 
 [formats.deb]
 extra-depends = ["ca-certificates", "libc6 (>= 2.34)"]
 ```
 
-Breadbox trims `extra-depends` entries and ignores blanks. It rejects line feeds and carriage returns
-in the remaining values. It appends the entries to the generated `Depends:` field after the
-`dpkg-shlibdeps` results.
-
 Install files with `role = "config"` are listed in `DEBIAN/conffiles`. See
 [Install files](../configuration/install.md).
 
-## Package layout and output
+## Output
 
-Breadbox places the binary at `usr/bin/<binary-name>`, the desktop file at
-`usr/share/applications/<identifier>.desktop`, icons under `usr/share/icons/hicolor/`, the configured
-license component at `usr/share/doc/<deb-package-name>/copyright` and any configured install files.
-It then runs `dpkg-deb` on the staged tree to make the package.
-
-Breadbox converts the Cargo version to a Debian version by replacing `-` with `~`. The artifact is
-named:
+Breadbox converts `-` in the Cargo version to `~` for Debian. The artifact is named:
 
 ```text
 <deb-package-name>_<debian-version>_<deb-arch>.deb
 ```
-
-Breadbox copies the finished package to `--out-dir`, which defaults to `<project-root>/dist`.
-
-Architecture mapping:
-
-| Breadbox arch | Debian arch |
-| --- | --- |
-| `x86` | `i386` |
-| `x86_64` | `amd64` |
-| `arm` | `armhf` |
-| `aarch64` | `arm64` |

@@ -1,25 +1,16 @@
 # Breadbox Manual
 
-Breadbox is a build tool for Rust desktop apps. This manual covers Breadbox 0.0.1. Install the CLI
-with Cargo and run `breadbox build` to write artifacts to `dist/` by default.
+Breadbox packages Rust desktop applications from a Cargo project. It builds the binary with Cargo,
+then writes one or more artifacts to `dist/`.
 
-Examples in this book call the installed `breadbox` command directly. Project launchers are optional.
-They give contributors and CI one command that starts from the project root and calls the installed
-CLI. They do not install Breadbox or pin its version.
+This manual covers Breadbox 0.0.1-alpha.1. `--format` is required for `build` and `doctor`.
 
 ## Start here
 
 - [Getting started](getting-started.md) sets up a config and builds a first artifact.
-- [CLI reference](cli/index.md) covers all commands, options and defaults.
-- [Configuration reference](configuration/index.md) covers all `breadbox.toml` keys, required fields
-  and interpolation tokens.
-- [Format guides](formats/index.md) explain host tools, manifest requirements and output names for
-  each format.
-
-## A little backstory
-
-I started Breadbox to replace a pile of shell scripts I used as a build system. Those scripts got
-messy. Breadbox began as an internal tool and grew into the CLI it is now.
+- [CLI reference](cli/index.md) covers commands and options.
+- [Configuration reference](configuration/index.md) covers `breadbox.toml` keys and interpolation.
+- [Format guides](formats/index.md) explain host tools, project requirements and output names.
 
 ## License
 

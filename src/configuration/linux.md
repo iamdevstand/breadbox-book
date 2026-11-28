@@ -1,30 +1,29 @@
 # Linux desktop and icons
 
-The `[linux]` table controls the `.desktop` file and icons used by Linux package formats. Breadbox
-checks it when you select one of those formats.
+The `[linux]` table holds the shared fields and files used by Linux package formats. Breadbox checks
+them when you select `deb`, `pkg`, `rpm` or `appimage`.
+
+## Shared fields
+
+| Key | Description |
+| --- | --- |
+| `identifier` | Safe filename component used for the desktop file and icon names. |
+| `description-long` | Long description used by `deb` and `rpm`. |
+| `categories` | Default desktop `Categories=` value. |
+
+See [Root keys](root.md).
 
 ## `[linux.icons]`
 
 Keys are icon sizes and values are file paths.
 
-| Key | Value requirement |
+| Key | Value |
 | --- | --- |
-| `scalable` | The path must end in `.svg`. |
-| `WxH` | Both parts must parse as `u32`. The path must end in `.png` or `.xpm`. |
+| `scalable` | Path to an `.svg` file. |
+| `WxH` | Path to a `.png` or `.xpm` file, with numeric width and height. |
 
-Breadbox lowercases the extension before it checks it. It does not inspect file contents. Each path
-must name an existing file. Relative paths use the project root. Absolute paths are used as written.
-Breadbox places icons at:
-
-```text
-usr/share/icons/hicolor/<size>/apps/<identifier>.<ext>
-```
-
-Without a template, breadbox adds `Icon=<identifier>` when you configure at least one icon. With a
-template, add `Icon=` to the template or to `[linux.desktop]` yourself. `appimage` needs at least one
-icon and a non-empty `Icon=` value in the final desktop entry. It prefers `scalable` and otherwise
-picks the largest icon by `width * height`. The final icon filename must omit the extension or use
-the preferred icon extension.
+Each path must name an existing file. Relative paths use the project root. Absolute paths are used as
+written. Icons are installed under `usr/share/icons/hicolor/<size>/apps/<identifier>.<ext>`.
 
 ```toml
 [linux.icons]
@@ -33,11 +32,14 @@ scalable = "icons/app.svg"
 128x128 = "icons/app-128.png"
 ```
 
+Without a template, Breadbox adds `Icon=<identifier>` when you configure at least one icon.
+`appimage` needs at least one icon and a non-empty `Icon=` value in the final desktop entry. If no
+`scalable` icon is set, Breadbox uses the largest configured icon.
+
 ## `[linux.desktop]`
 
-`template` is an optional path to a desktop template file. A blank value is treated as unset. If you
-set it, the file must exist. Relative paths use the project root. Absolute paths are used as written.
-Any other valid string key becomes an entry in the generated `[Desktop Entry]` section.
+`template` is an optional path to your own desktop template. Other string keys become entries in the
+generated `[Desktop Entry]` section.
 
 ```toml
 [linux.desktop]
@@ -46,19 +48,17 @@ StartupWMClass = "myapp"
 Comment = "Example desktop application"
 ```
 
-Breadbox ignores keys named `template` and keys containing `=`, `[`, `]` or line breaks. It replaces
-carriage returns and line feeds in every emitted value with spaces.
-
-Without a template, breadbox writes these entries:
+Without a template, Breadbox writes these entries:
 
 | Key | Value |
 | --- | --- |
 | `Name` | `app-name` or the package name. |
 | `Exec` | Binary name. |
 | `Type` | `Application`. |
-| `Categories` | `categories` from the root config. |
+| `Categories` | `linux.categories`. |
 | `Comment` | Package description. |
 | `StartupWMClass` | Binary name. |
-| `Icon` | `identifier`, when icons are configured. |
+| `Icon` | `linux.identifier`, when icons are configured. |
 
-Component entries are applied first. Valid `[linux.desktop]` keys can override component entries.
+Component entries are applied first. Valid `[linux.desktop]` keys can override them. See
+[Browser registration](components/browser-registration.md).

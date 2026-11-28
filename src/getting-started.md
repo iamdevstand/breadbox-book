@@ -3,6 +3,8 @@
 This chapter adds Breadbox to an existing Rust project. You will create a config and build a first
 `raw` artifact. By the end you have `breadbox.toml` and a file in `dist/`.
 
+Breadbox `0.0.x` is alpha software. The CLI and config format can change between releases.
+
 ## Requirements
 
 | Requirement | Notes |
@@ -83,4 +85,4 @@ your `PATH`. If `doctor` says `cargo` is missing, check the `PATH` in the shell 
 
 Linux packages need more settings in `breadbox.toml` and `Cargo.toml`. Start with the
 [worked example](worked-example.md), [Root keys](configuration/root.md) and
-[Linux desktop and icons](configuration/linux.md).
+[Linux settings](configuration/linux.md).

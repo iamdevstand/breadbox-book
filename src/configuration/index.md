@@ -5,7 +5,8 @@ pass `--config`, Breadbox uses defaults. `init` creates a config that pins `brea
 installed CLI.
 
 The file is TOML. Use the keys shown in the reference. Unsupported keys are errors.
-`[linux.desktop]` accepts your own entry keys and `[linux.icons]` uses size keys that you choose.
+`[linux.desktop]` accepts your own entry keys and `[linux.desktop.actions]` adds desktop actions.
+`[linux.icons]` uses size keys that you choose.
 Strings can contain `${namespace:key}` tokens. See [Interpolation](interpolation.md).
 
 Which keys you need depends on the formats you select. A `raw`-only build needs no extra config.
@@ -21,7 +22,7 @@ Breadbox removes the leading `/` when it places files.
 
 - [Root keys](root.md): top-level fields and test settings.
 - [Components](components.md): license files and browser registration.
-- [Linux desktop and icons](linux.md): shared Linux package fields, icons and desktop entry.
+- [Linux settings](linux.md): shared fields, icons, desktop entries and actions.
 - [Install files](install.md): extra files placed in packages.
 - [Format sections](formats.md): `[formats.<name>]` options.
 - [Interpolation](interpolation.md): `${config:}`, `${manifest:}` and `${build:}` tokens.

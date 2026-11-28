@@ -51,6 +51,11 @@ Requesting a format your host does not support is an error.
 ## Shared config
 
 Linux package formats share the settings in [Root keys](../configuration/root.md),
-[Linux desktop and icons](../configuration/linux.md), [Install files](../configuration/install.md)
+[Linux settings](../configuration/linux.md), [Install files](../configuration/install.md)
 and [Components](../configuration/components.md). Each guide below covers only what is unique to
 that format.
+
+## Output files
+
+Artifact names are deterministic. A build silently replaces an existing file with the same name in
+`--out-dir`. Move or rename earlier artifacts if you need to keep them.

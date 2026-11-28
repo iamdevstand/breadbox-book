@@ -12,12 +12,14 @@ desktop entry.
 enabled = true
 ```
 
-When enabled, breadbox adds these entries to the generated desktop file:
+When enabled, Breadbox adds these desktop values:
 
-```text
-Exec=<binary-name> %u
-MimeType=x-scheme-handler/http;x-scheme-handler/https;
-```
+| Entry | Value |
+| --- | --- |
+| `Exec` | `<binary-name> %u` |
+| `MimeType` | `["x-scheme-handler/http", "x-scheme-handler/https"]` |
 
-Component entries are applied first. Valid `[linux.desktop]` keys can override component entries.
-See [Linux desktop and icons](../linux.md).
+Component entries are applied first. A string under `[linux.desktop]` replaces a component value.
+An array appends to it and removes duplicates. Keep `%u` when you replace `Exec`. Include the
+HTTP/HTTPS scheme handlers yourself when you replace `MimeType` with a string. See
+[Linux settings](../linux.md).

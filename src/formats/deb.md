@@ -16,7 +16,7 @@ architecture names.
 ## Config
 
 Set the shared Linux fields in `[linux]` as shown in
-[Linux desktop and icons](../configuration/linux.md), then add options under `[formats.deb]`.
+[Linux settings](../configuration/linux.md), then add options under `[formats.deb]`.
 
 | Option | Default | Description |
 | --- | --- | --- |

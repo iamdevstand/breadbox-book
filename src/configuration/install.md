@@ -47,3 +47,20 @@ recursive = true
 
 When you omit `formats`, Breadbox includes the file in every selected format that supports Linux
 install files. When you set it, only the listed formats receive the file.
+
+## Extra desktop files
+
+Breadbox generates one main desktop entry at
+`/usr/share/applications/<linux.identifier>.desktop` for Linux package formats. Use install files to
+add other `.desktop` files:
+
+```toml
+[install.linux.files.settings_desktop]
+source = "assets/myapp-settings.desktop"
+destination = "/usr/share/applications/myapp-settings.desktop"
+```
+
+Install files are staged after the generated entry, so an install file with the same destination
+replaces it. Breadbox does not validate desktop files supplied this way. For AppImage builds,
+Breadbox passes that path to `linuxdeploy`. If you replace the generated entry, keep its `Icon` value
+aligned with `[linux.desktop]`.

@@ -24,7 +24,7 @@
   - [Components](configuration/components.md)
     - [License](configuration/components/license.md)
     - [Browser registration](configuration/components/browser-registration.md)
-  - [Linux desktop and icons](configuration/linux.md)
+  - [Linux settings](configuration/linux.md)
   - [Install files](configuration/install.md)
   - [Format sections](configuration/formats.md)
   - [Interpolation](configuration/interpolation.md)

@@ -61,9 +61,10 @@ format-specific tools, run Cargo or build packages.
 ## Failures
 
 Breadbox exits with `0` on success, `1` after a runtime error and `130` if you interrupt a running
-build. Usage errors exit with `2`. If one format fails, Breadbox continues with the rest. It lists each
-failed format as `<format>: <error>` with the underlying cause at the end. Missing host dependencies
-tell you to run `breadbox doctor --format <formats>` with the same selected formats.
+build. Usage errors exit with `2`. Omitting `--format` exits with status `1`.
+If one format fails, Breadbox continues with the rest. It lists each failed format as
+`<format>: <error>` with the underlying cause at the end. Missing host dependencies tell you to run
+`breadbox doctor --format <formats>` with the same selected formats.
 
 Temporary files are removed after a clean build. They are kept after a format failure or after any
 build when you pass `--keep-temp`.

@@ -2,14 +2,14 @@
 
 Most root keys in `breadbox.toml` are optional. Linux package formats (`deb`, `pkg`, `rpm` and
 `appimage`) need `identifier`, `description-long` and `categories` in the `[linux]` table. See
-[Linux desktop and icons](linux.md).
+[Linux settings](linux.md).
 
 | Key | Type | Default | Required | Description |
 | --- | --- | --- | --- | --- |
 | `breadbox-version` | string | None | No | CLI version recorded by `init`. |
 | `app-name` | string | Package name | No | Application name in the desktop file, summaries and `info` output. |
 | `components` | table | Empty | No | Optional components. See [Components](components.md). |
-| `linux` | table | Empty | For Linux package formats | Shared Linux fields, icons and desktop entry. See [Linux desktop and icons](linux.md). |
+| `linux` | table | Empty | For Linux package formats | Shared fields, icons, desktop entries and actions. See [Linux settings](linux.md). |
 | `install` | table | Empty | No | Extra files. See [Install files](install.md). |
 | `formats` | table | Empty | No | Per-format options. See [Format sections](formats.md). |
 | `tests` | table | None | No | Cargo test gate. See [Tests](#tests). |

@@ -1,7 +1,9 @@
 # pkg
 
 `pkg` builds an Arch Linux package with `makepkg` and needs `fakeroot`. It is available only on Linux.
-See the [format overview](index.md) for tools and architecture names.
+Breadbox runs `makepkg --skipinteg --nodeps`. It skips integrity checks for the generated `PKGBUILD`
+and does not resolve dependencies. Declare runtime dependencies with `extra-depends`. See the
+[format overview](index.md) for tools and architecture names.
 
 ## `Cargo.toml` requirements
 
@@ -17,7 +19,7 @@ See the [format overview](index.md) for tools and architecture names.
 ## Config
 
 Set the shared Linux fields in `[linux]` as shown in
-[Linux desktop and icons](../configuration/linux.md), then add options under `[formats.pkg]`.
+[Linux settings](../configuration/linux.md), then add options under `[formats.pkg]`.
 
 | Option | Default | Description |
 | --- | --- | --- |

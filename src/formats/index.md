@@ -7,7 +7,7 @@ require Linux.
 | --- | --- | --- | --- |
 | [`raw`](raw.md) | Any | `cargo` | None |
 | [`deb`](deb.md) | Linux | `dpkg-shlibdeps`, `dpkg-deb` | `[formats.deb]` |
-| [`pkg`](pkg.md) | Linux | `makepkg`, `fakeroot` | `[formats.pkg]` |
+| [`pkg`](pkg.md) | Linux | `makepkg`, `fakeroot`, optional `namcap` | `[formats.pkg]` |
 | [`rpm`](rpm.md) | Linux | `rpmbuild` | `[formats.rpm]` |
 | [`appimage`](appimage.md) | Linux | `wget`, `sha256sum` | None |
 

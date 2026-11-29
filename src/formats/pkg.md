@@ -5,6 +5,9 @@ Breadbox runs `makepkg --skipinteg --nodeps`. It skips integrity checks for the 
 and does not resolve dependencies. Declare runtime dependencies with `extra-depends`. See the
 [format overview](index.md) for tools and architecture names.
 
+When `namcap = true`, Breadbox runs `namcap` on the built package. Errors fail the build. Warnings
+are printed but do not fail it.
+
 ## `Cargo.toml` requirements
 
 | Field | Requirement |
@@ -24,6 +27,7 @@ Set the shared Linux fields in `[linux]` as shown in
 | Option | Default | Description |
 | --- | --- | --- |
 | `extra-depends` | `[]` | Extra package dependencies. Keep entries on one line and use only ASCII letters, digits and `@ . _ + - < = > :`. |
+| `namcap` | `false` | Analyze the built package with `namcap`. [`breadbox doctor`](../cli/doctor.md) also checks for `namcap` when this is enabled. |
 
 ```toml
 [linux]
@@ -33,6 +37,7 @@ categories = "Utility"
 
 [formats.pkg]
 extra-depends = ["glibc", "bash"]
+namcap = true
 ```
 
 Install files with `role = "config"` are added to the package backup list. See

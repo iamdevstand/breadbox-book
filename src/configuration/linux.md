@@ -52,9 +52,6 @@ MimeType = ["x-scheme-handler/http", "x-scheme-handler/https"]
 Icon = "myapp"
 ```
 
-`template` is not supported. Using it is an error. Write keys directly under `[linux.desktop]`, or
-add a desktop file with [install files](install.md).
-
 Keys accept ASCII letters, digits and `-`. Locale suffixes accept ASCII letters, digits, `_`, `-`,
 `@` and `.`, as in `"Name[fr]" = "Nom"`. Write arrays as semicolon-terminated lists. Escape `;`,
 `\`, newline, carriage return and tab. Empty arrays and empty list items are errors.

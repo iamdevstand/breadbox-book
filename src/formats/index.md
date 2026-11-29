@@ -26,19 +26,6 @@ breadbox doctor -f appimage
 
 Requesting a format your host does not support is an error.
 
-## Host tool hints
-
-| Format | Install hint |
-| --- | --- |
-| `raw` | Install Rust with [rustup](https://rustup.rs). |
-| `deb` | Usually `dpkg-dev` and `dpkg` on dpkg-based systems. |
-| `pkg` | Usually `base-devel` on Arch-based systems. |
-| `rpm` | Usually `rpm-build` or `rpm-tools`. |
-| `appimage` | Usually `wget` and `coreutils`. |
-
-`dpkg-shlibdeps` is not needed when `[formats.deb] shlibdeps = false`. See
-[Format sections](../configuration/formats.md).
-
 ## Architecture mapping
 
 | Breadbox | `raw` | `deb` | `pkg` | `rpm` | `appimage` |

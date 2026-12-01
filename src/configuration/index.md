@@ -1,8 +1,7 @@
 # Configuration reference
 
 Breadbox configuration is optional. If `<project-root>/breadbox.toml` does not exist and you do not
-pass `--config`, Breadbox uses defaults. `init` creates a config that pins `breadbox-version` to the
-installed CLI.
+pass `--config`, Breadbox uses defaults. `init` creates an empty config.
 
 The file is TOML. Use the keys shown in the reference. Unsupported keys are errors.
 `[linux.desktop]` accepts your own entry keys and `[linux.desktop.actions]` adds desktop actions.

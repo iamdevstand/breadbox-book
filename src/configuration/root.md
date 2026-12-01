@@ -6,22 +6,12 @@ Most root keys in `breadbox.toml` are optional. Linux package formats (`deb`, `p
 
 | Key | Type | Default | Required | Description |
 | --- | --- | --- | --- | --- |
-| `breadbox-version` | string | None | No | CLI version recorded by `init`. |
 | `app-name` | string | Package name | No | Application name in the desktop file, summaries and `info` output. |
 | `components` | table | Empty | No | Optional components. See [Components](components.md). |
 | `linux` | table | Empty | For Linux package formats | Shared fields, icons, desktop entries and actions. See [Linux settings](linux.md). |
 | `install` | table | Empty | No | Extra files. See [Install files](install.md). |
 | `formats` | table | Empty | No | Per-format options. See [Format sections](formats.md). |
 | `tests` | table | None | No | Cargo test gate. See [Tests](#tests). |
-
-## `breadbox-version`
-
-`init` records the installed CLI version. `breadbox init --update-version` refreshes only that line.
-An older recorded version prints a warning. A newer one stops with an error. Versions are three-part
-semantic versions. A final release sorts after its prereleases, so a config written by
-`breadbox 0.0.1-alpha.1` prints a compatibility warning with `breadbox 0.0.1`. Build metadata after
-`+` is ignored. A missing or blank value prints a compatibility warning. Malformed versions stop with
-an error. Keep the generated line unless you intend to change that behavior.
 
 ## `app-name`
 

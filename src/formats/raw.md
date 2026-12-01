@@ -9,7 +9,7 @@ breadbox build --format raw
 ## Requirements
 
 - One buildable binary or `package.default-run` in your `Cargo.toml`.
-- No format-specific config. A generated `breadbox.toml` only pins `breadbox-version`.
+- No format-specific config.
 
 ## Output
 

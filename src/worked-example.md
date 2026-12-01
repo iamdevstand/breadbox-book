@@ -41,10 +41,9 @@ description and license. Because the package has one binary, you do not need `pa
 ## `breadbox.toml`
 
 Install Breadbox as shown in [Getting started](getting-started.md), then run `init` from the project
-root. Keep the generated version line and add the settings below:
+root. Add the settings below:
 
 ```toml
-breadbox-version = "0.0.1-alpha.1"
 app-name = "My App"
 
 [linux]

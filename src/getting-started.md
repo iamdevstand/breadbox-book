@@ -37,10 +37,9 @@ Run `init` from your project root:
 breadbox init
 ```
 
-`init` creates `breadbox.toml` when none exists and records the installed CLI version. Existing files
-are left alone and reported as skipped. Use `--force-config` to replace an existing file or
-`breadbox init --update-version` to refresh only the recorded CLI version. Keep the generated version
-line when you edit the config. See [Root keys](configuration/root.md).
+`init` creates an empty `breadbox.toml` when none exists. Existing files are left alone and reported
+as skipped. Use `--force-config` to replace an existing file. Add the settings your formats need. See
+[Root keys](configuration/root.md).
 
 ## Build a raw artifact
 

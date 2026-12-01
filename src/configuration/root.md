@@ -11,7 +11,7 @@ Most root keys in `breadbox.toml` are optional. Linux package formats (`deb`, `p
 | `linux` | table | Empty | For Linux package formats | Shared fields, icons, desktop entries and actions. See [Linux settings](linux.md). |
 | `install` | table | Empty | No | Extra files. See [Install files](install.md). |
 | `formats` | table | Empty | No | Per-format options. See [Format sections](formats.md). |
-| `tests` | table | None | No | Cargo test gate. See [Tests](#tests). |
+| `tests` | table | Off | No | Cargo test gate. See [Tests](#tests). |
 
 ## `app-name`
 
@@ -36,7 +36,8 @@ categories = "Utility;Development;"
 
 ## Tests
 
-By default, `build` does not run tests. Add `[tests]` to run `cargo test` before the binary build:
+By default, `build` does not run tests. Add `[tests]` and set `mode` to run `cargo test` before the
+binary build:
 
 ```toml
 [tests]
@@ -49,8 +50,9 @@ mode = "warn"
 | `warn` | Run tests and continue after a failure. |
 | `block` | Run tests and stop the build on failure. |
 
-With no `[tests]` table, the mode is `off`. With `[tests]` but no `mode`, the mode is `warn`. Use
-`breadbox build --tests <MODE>` to override the config for one build.
+With no `[tests]` table or with an empty `[tests]` table, the mode is `off`. Set `mode = "warn"` or
+`mode = "block"` to enable the test gate. Use `breadbox build --tests <MODE>` to override the config
+for one build.
 
 ## Minimal example
 

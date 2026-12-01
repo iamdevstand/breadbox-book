@@ -38,9 +38,10 @@ Breadbox supports `raw`, `deb`, `pkg`, `rpm` and `appimage`. See [Format guides]
 
 ## Tests
 
-By default, `build` does not run tests. Add `[tests]` to `breadbox.toml` to run `cargo test` before the
-binary build. `off` skips tests, `warn` continues after a test failure and `block` stops the build.
-`--tests` overrides the configured mode. See [Root keys](../configuration/root.md).
+By default, `build` does not run tests. Add `[tests]` and set `mode` in `breadbox.toml` to run
+`cargo test` before the binary build. `off` skips tests, `warn` continues after a test failure and
+`block` stops the build. `--tests` overrides the configured mode. See
+[Root keys](../configuration/root.md).
 
 ## Summary
 

@@ -19,6 +19,9 @@ Builds the app for the selected formats and writes artifacts to `--out-dir`, whi
 | `--keep-temp` | Off | Keep the temporary build directory. |
 | `--dry-run` | Off | Print the resolved summary without building. |
 
+Cargo runs with `--locked` by default. Use `--no-locked` when the build needs to update
+`Cargo.lock`, for example after changing dependencies.
+
 Global options work with this command. See [Global options](global-options.md).
 
 ## Format selection
@@ -45,7 +48,7 @@ Before a build, Breadbox prints the resolved summary:
 
 ```text
 My App build config
-  formats    raw deb
+  formats    raw, deb
   root       /home/me/projects/my-app
   out-dir    /home/me/projects/my-app/dist
   version    0.1.0
@@ -61,7 +64,7 @@ format-specific tools, run Cargo or build packages.
 ## Failures
 
 Breadbox exits with `0` on success, `1` after a runtime error and `130` if you interrupt a running
-build. Usage errors exit with `2`. Omitting `--format` exits with status `1`.
+build. Usage errors, including an omitted `--format`, exit with `2`.
 If one format fails, Breadbox continues with the rest. It lists each failed format as
 `<format>: <error>` with the underlying cause at the end. Missing host dependencies tell you to run
 `breadbox doctor --format <formats>` with the same selected formats.

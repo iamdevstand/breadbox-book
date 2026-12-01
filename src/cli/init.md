@@ -13,8 +13,11 @@ breadbox-version = "0.0.1-alpha.1"
 
 | Option | Description |
 | --- | --- |
-| `--force-config` | Replace an existing config file. |
+| `--force-config` | Replace an existing config with a new versioned config. |
+| `--update-version` | Update only `breadbox-version` in an existing config. |
 
-Without `--force-config`, an existing file is left alone and reported as skipped. Add the settings
-your formats need before building. See [Root keys](../configuration/root.md) and the
-[worked example](../worked-example.md).
+Without `--force-config`, an existing file is left alone and reported as skipped.
+`--update-version` requires an existing config and cannot be combined with `--force-config`. It
+refreshes the first `breadbox-version` line, or adds one at the top when missing, and leaves other
+settings unchanged. Add the settings your formats need before building. See
+[Root keys](../configuration/root.md) and the [worked example](../worked-example.md).

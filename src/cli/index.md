@@ -10,7 +10,7 @@ breadbox help [COMMAND]
 | `build` | Build the app for selected formats. |
 | `doctor` | Check host tools for selected formats. |
 | `info` | Print resolved project metadata and paths. |
-| `init` | Create `breadbox.toml`. |
+| `init` | Create or update `breadbox.toml`. |
 | `completions` | Generate shell completion scripts. |
 
 Use `-h`/`--help` for command help, `-V`/`--version` for the version and `help [COMMAND]` for help

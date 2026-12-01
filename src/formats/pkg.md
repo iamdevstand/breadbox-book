@@ -12,7 +12,7 @@ are printed but do not fail it.
 
 | Field | Requirement |
 | --- | --- |
-| `package.name` | Converts to an Arch package name. Use letters, digits, `@`, `.`, `+` and `-`. `_` becomes `-`. The first character is a letter or digit. |
+| `package.name` | ASCII letters are lowercased. `_` becomes `-`. Use letters, digits, `@`, `.`, `+` and `-`. The first character is a letter or digit. |
 | `package.version` | Use ASCII letters, digits, `.`, `_`, `-` and `+`. `-` and `+` become `_`. The first character is a letter or digit. |
 | `package.description` | Required and single-line. |
 | `package.license` | Required and single-line. |

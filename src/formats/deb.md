@@ -8,7 +8,7 @@ architecture names.
 
 | Field | Requirement |
 | --- | --- |
-| `package.name` | Converts to a Debian package name. Use letters, digits, `.`, `+` and `-`. `_` becomes `-`. The first character is a letter or digit. The name needs at least two characters. |
+| `package.name` | ASCII letters are lowercased. `_` becomes `-`. Use letters, digits, `.`, `+` and `-`. The first character is a letter or digit. The name needs at least two characters. |
 | `package.description` | Required and single-line. |
 | `package.authors[0]` | Required. Used as maintainer. |
 | `package.repository` | Optional single-line homepage. |
@@ -21,7 +21,10 @@ Set the shared Linux fields in `[linux]` as shown in
 | Option | Default | Description |
 | --- | --- | --- |
 | `extra-depends` | `[]` | Extra `Depends:` clauses. Entries are added after the results from `dpkg-shlibdeps`. Keep entries on one line. |
+| `section` | Unset | Control `Section`. Use lowercase letters, digits and hyphens, optionally as `area/section`. Blank values count as unset. |
 | `shlibdeps` | `true` | Run `dpkg-shlibdeps`. Set `false` to supply all dependencies yourself. This also removes the tool from [`breadbox doctor`](../cli/doctor.md). |
+
+When `section` is unset or blank, Breadbox omits `Section:` from the package control file.
 
 ```toml
 [linux]
@@ -31,6 +34,7 @@ categories = "Utility"
 
 [formats.deb]
 extra-depends = ["ca-certificates", "libc6 (>= 2.34)"]
+section = "utils"
 ```
 
 Install files with `role = "config"` are listed in `DEBIAN/conffiles`. See

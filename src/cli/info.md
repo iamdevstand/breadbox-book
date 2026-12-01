@@ -26,7 +26,7 @@ breadbox info --profile dev
 | `requires` | Binary `required-features` or `<none>`. |
 | `arch` | Detected architecture: `x86`, `x86_64`, `arm` or `aarch64`. |
 | `profile` | Value of `--profile`. |
-| `formats` | Formats supported by this host, sorted. |
+| `formats` | Host-supported formats, sorted and prefixed with `host-supported:`. |
 | `root` | Absolute project root. |
 | `manifest` | Absolute path to your `Cargo.toml`. |
 | `config` | Absolute config path or `<none>`. |

@@ -16,12 +16,12 @@ Most root keys in `breadbox.toml` are optional. Linux package formats (`deb`, `p
 
 ## `breadbox-version`
 
-`init` records the installed CLI version. An older recorded version prints a warning. A newer one
-stops with an error. Versions are three-part semantic versions. A final release sorts after its
-prereleases, so a config written by `breadbox 0.0.1-alpha.1` prints a compatibility warning with
-`breadbox 0.0.1`. Build metadata after `+` is ignored. A missing or blank value prints a compatibility
-warning. Malformed versions stop with an error. Keep the generated line unless you intend to change
-that behavior.
+`init` records the installed CLI version. `breadbox init --update-version` refreshes only that line.
+An older recorded version prints a warning. A newer one stops with an error. Versions are three-part
+semantic versions. A final release sorts after its prereleases, so a config written by
+`breadbox 0.0.1-alpha.1` prints a compatibility warning with `breadbox 0.0.1`. Build metadata after
+`+` is ignored. A missing or blank value prints a compatibility warning. Malformed versions stop with
+an error. Keep the generated line unless you intend to change that behavior.
 
 ## `app-name`
 

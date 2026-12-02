@@ -3,6 +3,9 @@
 Per-format options live under `[formats.<name>]`. Use only the options documented in the individual
 format guide. Empty sections are valid.
 
+Breadbox parses every `[formats.<name>]` section when it loads the config, even when you did not
+select that format. Unknown keys or wrong value types in any section are errors.
+
 | Format | Guide |
 | --- | --- |
 | [`raw`](../formats/raw.md) | No options. |

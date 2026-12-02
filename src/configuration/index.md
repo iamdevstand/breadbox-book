@@ -6,7 +6,8 @@ pass `--config`, Breadbox uses defaults. `init` creates an empty config.
 The file is TOML. Use the keys shown in the reference. Unsupported keys are errors.
 `[linux.desktop]` accepts your own entry keys and `[linux.desktop.actions]` adds desktop actions.
 `[linux.icons]` uses size keys that you choose.
-Strings can contain `${namespace:key}` tokens. See [Interpolation](interpolation.md).
+Strings can contain `${namespace:key}` tokens with optional type conversions. See
+[Interpolation](interpolation.md).
 
 Which keys you need depends on the formats you select. A `raw`-only build needs no extra config.
 Linux package formats need shared fields in `[linux]` and, for some formats, fields in `Cargo.toml`.

@@ -16,8 +16,19 @@ breadbox doctor -f appimage
 ## What is checked
 
 `doctor` checks `cargo` and the tools listed in the [format overview](../formats/index.md). It loads
-the selected `[formats]` config, so options such as `[formats.deb] shlibdeps` can change the tool
-list. It does not validate your `Cargo.toml` or other config sections.
+the `[formats]` table, so options such as `[formats.deb] shlibdeps` can change the tool list. It does
+not validate the other config sections.
+
+`[formats]` values can contain interpolation tokens. If they use `${manifest:...}` or `${build:...}`,
+`doctor` needs Cargo metadata to resolve them. When `cargo` is unavailable, `doctor` stops with an
+error instead of printing the normal dependency report.
+
+```text
+error: cargo is required to interpolate [formats] in the breadbox config
+```
+
+`doctor` only uses interpolation to read `[formats]` options. Build profile and output directory
+values do not affect the dependency check.
 
 ## Output
 
@@ -32,5 +43,5 @@ error: missing host dependencies
 
 ## Exit codes
 
-`doctor` exits with `0` when all required tools are present and `1` when any are missing. Usage
-errors exit with `2`.
+`doctor` exits with `0` when all required tools are present and `1` when any are missing or config
+interpolation fails. Usage errors exit with `2`.

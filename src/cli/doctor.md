@@ -15,20 +15,20 @@ breadbox doctor -f appimage
 
 ## What is checked
 
-`doctor` checks `cargo` and the tools listed in the [format overview](../formats/index.md). It loads
-the `[formats]` table, so options such as `[formats.deb] shlibdeps` can change the tool list. It does
-not validate the other config sections.
-
-`[formats]` values can contain interpolation tokens. If they use `${manifest:...}` or `${build:...}`,
-`doctor` needs Cargo metadata to resolve them. When `cargo` is unavailable, `doctor` stops with an
-error instead of printing the normal dependency report.
+`doctor` checks `cargo` and the tools listed in the [format overview](../formats/index.md). When a
+config file is selected, either with `--config` or as `<project-root>/breadbox.toml`, it loads and
+interpolates the full config the same way as `build`. This means it runs `cargo metadata`, so `cargo`
+and a valid Cargo project are required. Invalid config values or interpolation errors stop the
+dependency report.
 
 ```text
-error: cargo is required to interpolate [formats] in the breadbox config
+error: cargo is required to load the breadbox config: Install Rust with rustup: https://rustup.rs
 ```
 
-`doctor` only uses interpolation to read `[formats]` options. Build profile and output directory
-values do not affect the dependency check.
+When no config file is selected, `doctor` uses defaults and does not run `cargo metadata`, so it can
+still report `cargo` itself as missing. Loading the config does not run the build's format-specific
+validation or additional file checks. `doctor` only uses the resolved config to decide which host
+tools are required. Options such as `[formats.deb] shlibdeps` can change the tool list.
 
 ## Output
 
@@ -43,5 +43,5 @@ error: missing host dependencies
 
 ## Exit codes
 
-`doctor` exits with `0` when all required tools are present and `1` when any are missing or config
-interpolation fails. Usage errors exit with `2`.
+`doctor` exits with `0` when all required tools are present and `1` when any are missing or the config
+cannot be loaded. Usage errors exit with `2`.

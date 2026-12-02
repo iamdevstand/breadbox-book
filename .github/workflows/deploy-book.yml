@@ -19,6 +19,8 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
 
       - uses: actions/setup-python@v5
         with:
@@ -32,6 +34,9 @@ jobs:
 
       - name: Build book
         run: mdbook build
+
+      - name: Generate sitemap
+        run: python3 scripts/generate-sitemap.py
 
       - name: Test book
         run: mdbook test

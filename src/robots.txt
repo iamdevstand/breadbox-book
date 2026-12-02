@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+
+# Must match output.html.site-url in book.toml
+Sitemap: https://breadbox.iamdevstand.com/sitemap.xml

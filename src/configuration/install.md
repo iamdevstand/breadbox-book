@@ -7,9 +7,14 @@ Add extra files under `[install.linux.files.<id>]`, where `<id>` is any identifi
 | `source` | string | Required | File or directory to copy. Relative paths use the project root. |
 | `destination` | string | Required | Absolute virtual package path. Cannot contain `..`. |
 | `recursive` | bool | `false` | Copy a directory recursively. Directory sources are always recursive. |
+| `force` | bool | `false` | Replace an already staged file. File and directory type conflicts still fail. |
 | `role` | enum | `data` | `data`, `license`, `copyright`, `doc` or `config`. |
 | `mode` | string | None | Octal mode with an optional `0o` prefix, up to `0o7777`. Files only. |
 | `formats` | array of strings | All applicable | Restrict the file to the listed formats. |
+
+Breadbox stages generated files before install files. If an install file targets a path that is
+already staged, the build fails unless you set `force = true`. `force` replaces staged files, but it
+does not replace a directory with a file or a file with a directory.
 
 Breadbox removes the leading `/` from `destination` when it places the file in the package:
 
@@ -58,9 +63,11 @@ add other `.desktop` files:
 [install.linux.files.settings_desktop]
 source = "assets/myapp-settings.desktop"
 destination = "/usr/share/applications/myapp-settings.desktop"
+force = true
 ```
 
 Install files are staged after the generated entry, so an install file with the same destination
-replaces it. Breadbox does not validate desktop files supplied this way. For AppImage builds,
+can replace it when you set `force = true`. Breadbox does not validate desktop files supplied this
+way. For AppImage builds,
 Breadbox passes that path to `linuxdeploy`. If you replace the generated entry, keep its `Icon` value
 aligned with `[linux.desktop]`.

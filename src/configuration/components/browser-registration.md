@@ -3,6 +3,10 @@
 `[components.browser-registration]` registers the app as an HTTP/HTTPS handler in the generated
 desktop entry.
 
+| Property | Value |
+| --- | --- |
+| Supported formats | Linux package formats: `deb`, `pkg`, `rpm`, `appimage` |
+
 | Key | Type | Default | Description |
 | --- | --- | --- | --- |
 | `enabled` | bool | `false` | Registers the app as an HTTP/HTTPS handler in the desktop entry. |

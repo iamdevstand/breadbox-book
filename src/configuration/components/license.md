@@ -2,6 +2,10 @@
 
 `[components.license]` adds a license file to Linux packages.
 
+| Property | Value |
+| --- | --- |
+| Supported formats | Linux package formats: `deb`, `pkg`, `rpm`, `appimage` |
+
 | Key | Type | Default | Description |
 | --- | --- | --- | --- |
 | `license-file` | string | None | Path to a license file. Setting it enables the component. |

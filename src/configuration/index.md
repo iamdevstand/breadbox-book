@@ -26,3 +26,51 @@ Breadbox removes the leading `/` when it places files.
 - [Install files](install.md): extra files placed in packages.
 - [Format sections](formats.md): `[formats.<name>]` options.
 - [Interpolation](interpolation.md): `${config:}`, `${manifest:}` and `${build:}` tokens.
+
+## Complete default configuration
+
+This is the full default structure. Empty tables are optional and can be omitted. Keys shown as
+comments have no built-in value and are omitted unless you set them. `app-name` falls back to the
+package name when unset.
+
+```toml
+# app-name = "My App"
+
+[components.browser-registration]
+enabled = false
+
+[components.license]
+# license-file = "LICENSE"
+
+[linux]
+# identifier = "com.example.myapp"
+# description-long = "Example desktop application"
+# categories = "Utility"
+
+[linux.icons]
+
+[linux.desktop]
+
+[linux.desktop.actions]
+
+[install]
+
+[formats.deb]
+extra-depends = []
+shlibdeps = true
+# section = "utils"
+
+[formats.pkg]
+extra-depends = []
+namcap = false
+
+[formats.rpm]
+extra-requires = []
+
+[formats.raw]
+
+[formats.appimage]
+
+[tests]
+mode = "off"
+```

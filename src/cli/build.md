@@ -22,12 +22,14 @@ Builds the app for the selected formats and writes artifacts to `--out-dir`, whi
 Cargo runs with `--locked` by default. Use `--no-locked` when the build needs to update
 `Cargo.lock`, for example after changing dependencies.
 
-Global options work with this command. See [Global options](global-options.md).
+This command accepts [Project options](project-options.md). Put them after the command name.
 
 ## Format selection
 
 At least one format is required. `-f` and `--format` accept comma-separated values, several values
-after one flag or repeated flags. Repeated names are used once. Unsupported formats are an error.
+after one flag or repeated flags. Repeated names are used once. Unknown formats and formats not
+supported on your host are errors. The error lists the formats supported on this host and may
+suggest a close match for a misspelled format name.
 
 ```text
 breadbox build --format raw,deb

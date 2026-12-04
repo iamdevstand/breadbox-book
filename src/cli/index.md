@@ -1,7 +1,7 @@
 # CLI reference
 
 ```text
-breadbox [OPTIONS] <COMMAND>
+breadbox <COMMAND> [COMMAND OPTIONS]
 breadbox help [COMMAND]
 ```
 
@@ -10,13 +10,14 @@ breadbox help [COMMAND]
 | `build` | Build the app for selected formats. |
 | `doctor` | Check host tools for selected formats. |
 | `info` | Print resolved project metadata and paths. |
-| `init` | Create or update `breadbox.toml`. |
+| `init` | Create or replace `breadbox.toml`. |
 | `completions` | Generate shell completion scripts. |
 
 Use `-h`/`--help` for command help, `-V`/`--version` for the version and `help [COMMAND]` for help
 with a specific command.
 
-Global options work with every command. See [Global options](global-options.md).
+Commands that use project paths accept [Project options](project-options.md). Put those options after
+the command name. `init` accepts only the path options it needs, and `completions` accepts none.
 
 ## Exit behavior
 

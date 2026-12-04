@@ -37,9 +37,9 @@ Run `init` from your project root:
 breadbox init
 ```
 
-`init` creates an empty `breadbox.toml` when none exists. Existing files are left alone and reported
-as skipped. Use `--force-config` to replace an existing file. Add the settings your formats need. See
-[Root keys](configuration/root.md).
+`init` creates an empty `breadbox.toml` when none exists and replaces it with `--force-config`.
+Without that flag, an existing file is left unchanged and reported as skipped. Add the settings your
+formats need. See [Root keys](configuration/root.md).
 
 ## Build a raw artifact
 

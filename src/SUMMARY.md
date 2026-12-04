@@ -10,7 +10,7 @@
 # CLI reference
 
 - [Overview](cli/index.md)
-  - [Global options](cli/global-options.md)
+  - [Project options](cli/project-options.md)
   - [breadbox build](cli/build.md)
   - [breadbox doctor](cli/doctor.md)
   - [breadbox info](cli/info.md)

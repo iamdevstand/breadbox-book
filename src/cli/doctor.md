@@ -13,6 +13,8 @@ breadbox doctor --format deb,rpm
 breadbox doctor -f appimage
 ```
 
+This command accepts [Project options](project-options.md). Put them after the command name.
+
 ## What is checked
 
 `doctor` checks `cargo` and the tools listed in the [format overview](../formats/index.md). When a

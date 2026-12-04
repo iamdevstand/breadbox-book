@@ -24,7 +24,8 @@ breadbox build -f deb,rpm
 breadbox doctor -f appimage
 ```
 
-Requesting a format your host does not support is an error.
+Unknown formats and formats not supported on your host are errors. Breadbox lists the formats
+supported on this host and may suggest a close match when a format name is misspelled.
 
 ## Architecture mapping
 

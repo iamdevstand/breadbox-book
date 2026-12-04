@@ -3,31 +3,31 @@
 `rpm` builds an RPM package with `rpmbuild`. It is available only on Linux. See the
 [format overview](index.md) for tools and architecture names.
 
-## `Cargo.toml` requirements
+## Project requirements
 
 | Field | Requirement |
 | --- | --- |
 | `package.name` | ASCII letters are lowercased. `_` becomes `-`. Use letters, digits, `.`, `+` and `-`. The first character is a letter or digit. |
-| `package.description` | Required and single-line. Used as `Summary:`. |
-| `package.license` | Required and single-line. |
-| `package.authors[0]` | Optional. Used as `Vendor:`. |
-| `package.repository` | Optional. Used as `URL:`. |
+| `package.version` | Used as the RPM version. A suffix after the first `-` becomes the release. |
 
 ## Config
 
-Set the shared Linux fields in `[linux]` as shown in
-[Linux settings](../configuration/linux.md), then add options under `[formats.rpm]`.
+Required root keys:
+
+| Key | Description |
+| --- | --- |
+| `description-short` | Package summary. Used as `Summary:`. |
+| `description-long` | Long description. May contain several lines. |
+| `license-name` | Used as `License:`. Single-line. |
+
+Set `[linux] identifier` as shown in [Linux settings](../configuration/linux.md), then add options
+under `[formats.rpm]`.
 
 | Option | Default | Description |
 | --- | --- | --- |
 | `extra-requires` | `[]` | Extra `Requires:` lines. Keep entries on one line. |
 
 ```toml
-[linux]
-identifier = "com.example.myapp"
-description-long = "Example desktop application"
-categories = "Utility"
-
 [formats.rpm]
 extra-requires = ["bash", "ca-certificates"]
 ```

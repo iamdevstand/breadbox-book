@@ -4,19 +4,25 @@
 uses `dpkg-shlibdeps` to find dependencies. See the [format overview](index.md) for tools and
 architecture names.
 
-## `Cargo.toml` requirements
+## Project requirements
 
 | Field | Requirement |
 | --- | --- |
 | `package.name` | ASCII letters are lowercased. `_` becomes `-`. Use letters, digits, `.`, `+` and `-`. The first character is a letter or digit. The name needs at least two characters. |
-| `package.description` | Required and single-line. |
-| `package.authors[0]` | Required. Used as maintainer. |
-| `package.repository` | Optional single-line homepage. |
+| `package.version` | Used as the Debian version. `-` becomes `~`. |
 
 ## Config
 
-Set the shared Linux fields in `[linux]` as shown in
-[Linux settings](../configuration/linux.md), then add options under `[formats.deb]`.
+Required root keys:
+
+| Key | Description |
+| --- | --- |
+| `description-short` | Package summary. Used as the first `Description:` line. |
+| `description-long` | Long description. May contain several lines. |
+| `publisher` | Used as `Maintainer:`. Single-line. |
+
+Set `[linux] identifier` as shown in [Linux settings](../configuration/linux.md), then add options
+under `[formats.deb]`.
 
 | Option | Default | Description |
 | --- | --- | --- |
@@ -27,11 +33,6 @@ Set the shared Linux fields in `[linux]` as shown in
 When `section` is unset or blank, Breadbox omits `Section:` from the package control file.
 
 ```toml
-[linux]
-identifier = "com.example.myapp"
-description-long = "Example desktop application"
-categories = "Utility"
-
 [formats.deb]
 extra-depends = ["ca-certificates", "libc6 (>= 2.34)"]
 section = "utils"

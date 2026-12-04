@@ -61,8 +61,9 @@ My App build config
   keep-temp  no
 ```
 
-`--dry-run` resolves and validates the project, prints this summary and exits. It does not check
-format-specific tools, run Cargo or build packages.
+`--dry-run` resolves the project and validates its configuration, prints the same fields under a
+`dry run` heading and exits. It still runs `cargo metadata`, but it does not stage files, check
+staging collisions, check format-specific tools, compile the app or build packages.
 
 ## Failures
 

@@ -1,17 +1,16 @@
 # Linux settings
 
-The `[linux]` table holds the shared fields and files used by Linux package formats. Breadbox checks
-them when you select `deb`, `pkg`, `rpm` or `appimage`.
+The `[linux]` table holds the identifier, icons, desktop entries and actions used by Linux package
+formats. Breadbox checks them when you select `deb`, `pkg`, `rpm` or `appimage`.
 
 ## Shared fields
 
 | Key | Description |
 | --- | --- |
 | `identifier` | Safe filename component used for the desktop file and icon names. |
-| `description-long` | Long description used by `deb` and `rpm`. |
-| `categories` | Default desktop `Categories` value. |
 
-See [Root keys](root.md).
+Packaging metadata such as `description-short`, `description-long`, `homepage`, `license-name` and
+`publisher` lives at the root of the config. See [Root keys](root.md).
 
 ## `[linux.icons]`
 
@@ -66,10 +65,11 @@ Breadbox writes these defaults when you do not override them:
 | `Name` | `app-name` or the package name. |
 | `Exec` | Binary name. |
 | `Type` | `Application`. |
-| `Categories` | `linux.categories`. |
-| `Comment` | Package description. |
+| `Comment` | `description-short`, when set. |
 | `StartupWMClass` | Binary name. |
 | `Icon` | `linux.identifier`, when icons are configured. |
+
+There is no default `Categories` value. Set `Categories` under `[linux.desktop]`.
 
 Component entries are applied first. See [Browser registration](components/browser-registration.md).
 

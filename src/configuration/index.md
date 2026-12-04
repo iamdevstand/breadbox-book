@@ -10,7 +10,9 @@ Strings can contain `${namespace:key}` tokens with optional type conversions. Se
 [Interpolation](interpolation.md).
 
 Which keys you need depends on the formats you select. A `raw`-only build needs no extra config.
-Linux package formats need shared fields in `[linux]` and, for some formats, fields in `Cargo.toml`.
+Linux package formats need `identifier` in `[linux]`. The `deb`, `pkg` and `rpm` formats also need
+packaging metadata at the root. Some of that metadata is required only by specific formats. See the
+[format guides](../formats/index.md).
 
 ## Path rules
 
@@ -35,6 +37,11 @@ package name when unset.
 
 ```toml
 # app-name = "My App"
+# description-short = "Example desktop application"
+# description-long = "Example desktop application with a small settings window"
+# homepage = "https://example.com/myapp"
+# license-name = "MIT"
+# publisher = "Example Dev <dev@example.com>"
 
 [components.browser-registration]
 enabled = false
@@ -44,8 +51,6 @@ enabled = false
 
 [linux]
 # identifier = "com.example.myapp"
-# description-long = "Example desktop application"
-# categories = "Utility"
 
 [linux.icons]
 

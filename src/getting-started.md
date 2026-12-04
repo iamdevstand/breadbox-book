@@ -83,6 +83,6 @@ your `PATH`. If `doctor` says `cargo` is missing, check the `PATH` in the shell 
 
 ## Next steps
 
-Linux packages need more settings in `breadbox.toml` and `Cargo.toml`. Start with the
-[worked example](worked-example.md), [Root keys](configuration/root.md) and
-[Linux settings](configuration/linux.md).
+Linux package metadata lives in `breadbox.toml`. `Cargo.toml` supplies the package name, version and
+optional interpolation values. Start with the [worked example](worked-example.md),
+[Root keys](configuration/root.md) and [Linux settings](configuration/linux.md).

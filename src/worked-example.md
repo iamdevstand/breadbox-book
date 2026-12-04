@@ -29,14 +29,14 @@ name = "myapp"
 version = "0.1.0"
 edition = "2024"
 description = "Example desktop application"
+homepage = "https://example.com/myapp"
 license = "MIT"
 authors = ["Example Dev <dev@example.com>"]
-repository = "https://example.com/myapp"
 ```
 
-All three package formats need a convertible package name and `pkg` needs a convertible version. The
-description and first author are needed for `deb`. `pkg` also needs a license and `rpm` needs a
-description and license. Because the package has one binary, you do not need `package.default-run`.
+All three package formats need a convertible package name, and `pkg` needs a convertible version.
+Breadbox reads package metadata from root config keys. This example fills those keys from `Cargo.toml`
+with interpolation. Because the package has one binary, you do not need `package.default-run`.
 
 ## `breadbox.toml`
 
@@ -45,11 +45,17 @@ root. Add the settings below:
 
 ```toml
 app-name = "My App"
+description-short = "${manifest:description}"
+description-long = "${manifest:description} with a small settings window"
+homepage = "${manifest:homepage}"
+license-name = "${manifest:license}"
+publisher = "${manifest:authors.0}"
 
 [linux]
 identifier = "com.example.myapp"
-description-long = "Example desktop application with a small settings window"
-categories = "Utility"
+
+[linux.desktop]
+Categories = ["Utility"]
 
 [components.license]
 license-file = "LICENSE"
@@ -74,10 +80,11 @@ extra-requires = ["ca-certificates"]
 extra-depends = ["ca-certificates"]
 ```
 
-The icon is needed by `appimage`. With the default desktop file, it also gives `deb`, `pkg` and `rpm`
-a non-empty `Icon=` value. The license is placed where each format expects it and the README is
-installed only for the three package formats. Use `--force-config` if you need to overwrite an
-existing config.
+The root metadata supplies the package summaries, long descriptions, homepage, license name and
+publisher used by `deb`, `pkg` and `rpm`. The icon is needed by `appimage`. With the default desktop
+file, it also gives `deb`, `pkg` and `rpm` a non-empty `Icon=` value. The license is placed where each
+format expects it and the README is installed only for the three package formats. Use
+`--force-config` if you need to overwrite an existing config.
 
 ## Check, inspect and build
 

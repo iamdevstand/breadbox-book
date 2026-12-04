@@ -26,7 +26,6 @@ extra-requires = "${config:formats.deb.extra-depends}"
 When a token is part of a larger string, the result must be text.
 
 ```toml
-[linux]
 description-long = "${manifest:description} for ${manifest:package-name}"
 ```
 
@@ -34,7 +33,6 @@ List fields from `${manifest:...}` are joined with `", "` when embedded in a lar
 `|str` to join a list explicitly or to insert a list into a string field.
 
 ```toml
-[linux]
 description-long = "${manifest:authors|str}"
 ```
 
@@ -53,7 +51,6 @@ Add a conversion after the key to change the inserted type.
 | `\|bool` | Accept a TOML boolean or the text `true` or `false`, ignoring case. |
 
 ```toml
-[linux]
 description-long = "${manifest:authors|str}"
 ```
 
@@ -70,7 +67,6 @@ $$${manifest:version}  -> $ followed by the version
 Keep a token literal in a config value:
 
 ```toml
-[linux]
 description-long = "Template: $${manifest:version}"
 ```
 
@@ -84,8 +80,6 @@ Reuse a scalar value:
 
 ```toml
 app-name = "My App"
-
-[linux]
 description-long = "${config:app-name} for Linux"
 ```
 
@@ -106,7 +100,9 @@ extra-requires = "${config:formats.deb.extra-depends}"
 | `package-name` | Package name. |
 | `version` | Package version. |
 | `description` | Package description. Error if unset. |
+| `homepage` | Package homepage. Error if unset. |
 | `repository` | Repository URL. Error if unset. |
+| `documentation` | Documentation URL. Error if unset. |
 | `license` | SPDX license. Error if unset. |
 | `authors` | All authors as a list. |
 | `binary-name` | Selected binary target name. |
@@ -121,17 +117,25 @@ List fields accept a `.N` suffix for one element, for example `${manifest:author
 
 ```toml
 app-name = "${manifest:package-name} (${manifest:version})"
+description-long = "${manifest:description}"
 
 [linux]
 identifier = "com.example.${manifest:package-name}"
-description-long = "${manifest:description}"
 ```
 
 Use one list element instead of the whole list:
 
 ```toml
-[linux]
 description-long = "${manifest:description} by ${manifest:authors.0}"
+```
+
+Package metadata can also come from Cargo:
+
+```toml
+description-short = "${manifest:description}"
+homepage = "${manifest:homepage}"
+license-name = "${manifest:license}"
+publisher = "${manifest:authors.0}"
 ```
 
 ## `${build:...}`

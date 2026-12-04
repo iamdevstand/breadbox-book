@@ -5,24 +5,14 @@
 caches it in the platform cache directory. The first build needs network access unless the helper is
 cached. See the [format overview](index.md) for tools and architecture names.
 
-## `Cargo.toml` requirements
+## Project requirements
 
 - One buildable binary or `package.default-run` in your `Cargo.toml`.
 
 ## Config
 
-Set the shared Linux fields and at least one icon. `[formats.appimage]` has no options.
-
-```toml
-[linux]
-identifier = "com.example.myapp"
-description-long = "Example desktop application"
-categories = "Utility"
-
-[linux.icons]
-scalable = "icons/myapp.svg"
-64x64 = "icons/myapp-64.png"
-```
+Set `[linux] identifier` and at least one icon. `[formats.appimage]` has no options. No additional
+root metadata is required.
 
 The final desktop entry must have a non-empty `Icon` value. With the default desktop file, adding an
 icon is enough. If you set `Icon` yourself, put it under `[linux.desktop]`. See

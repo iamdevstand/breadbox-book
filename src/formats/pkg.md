@@ -8,21 +8,27 @@ and does not resolve dependencies. Declare runtime dependencies with `extra-depe
 When `namcap = true`, Breadbox runs `namcap` on the built package. Errors fail the build. Warnings
 are printed but do not fail it.
 
-## `Cargo.toml` requirements
+## Project requirements
 
 | Field | Requirement |
 | --- | --- |
 | `package.name` | ASCII letters are lowercased. `_` becomes `-`. Use letters, digits, `@`, `.`, `+` and `-`. The first character is a letter or digit. |
 | `package.version` | Use ASCII letters, digits, `.`, `_`, `-` and `+`. `-` and `+` become `_`. The first character is a letter or digit. |
-| `package.description` | Required and single-line. |
-| `package.license` | Required and single-line. |
-| `package.authors[0]` | Required and single-line. |
-| `package.repository` | Optional and single-line. |
 
 ## Config
 
-Set the shared Linux fields in `[linux]` as shown in
-[Linux settings](../configuration/linux.md), then add options under `[formats.pkg]`.
+Required root keys:
+
+| Key | Description |
+| --- | --- |
+| `description-short` | Package summary. Used as `pkgdesc`. |
+| `license-name` | Used as the package `license` list. Single-line. |
+| `publisher` | Used as `PACKAGER`. Single-line. |
+
+`homepage` is also required when `namcap = true`.
+
+Set `[linux] identifier` as shown in [Linux settings](../configuration/linux.md), then add options
+under `[formats.pkg]`.
 
 | Option | Default | Description |
 | --- | --- | --- |
@@ -30,11 +36,6 @@ Set the shared Linux fields in `[linux]` as shown in
 | `namcap` | `false` | Analyze the built package with `namcap`. [`breadbox doctor`](../cli/doctor.md) also checks for `namcap` when this is enabled. |
 
 ```toml
-[linux]
-identifier = "com.example.myapp"
-description-long = "Example desktop application"
-categories = "Utility"
-
 [formats.pkg]
 extra-depends = ["glibc", "bash"]
 namcap = true

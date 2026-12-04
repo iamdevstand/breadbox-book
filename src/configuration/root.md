@@ -1,38 +1,71 @@
 # Root keys
 
-Most root keys in `breadbox.toml` are optional. Linux package formats (`deb`, `pkg`, `rpm` and
-`appimage`) need `identifier`, `description-long` and `categories` in the `[linux]` table. See
-[Linux settings](linux.md).
+Most root keys in `breadbox.toml` are optional. Linux package formats need `identifier` in
+`[linux]`. The `deb`, `pkg` and `rpm` formats also need packaging metadata at the root. The exact
+metadata keys depend on the formats you select. See [Linux settings](linux.md) and the
+[format guides](../formats/index.md).
 
 | Key | Type | Default | Required | Description |
 | --- | --- | --- | --- | --- |
 | `app-name` | string | Package name | No | Application name in the desktop file, summaries and `info` output. |
+| `description-short` | string | None | For `deb`, `pkg`, `rpm` | Short package summary. Single-line. |
+| `description-long` | string | None | For `deb`, `rpm` | Long package description. May contain several lines. |
+| `homepage` | string | None | For `pkg` with `namcap` | Project URL used by package formats. Single-line. |
+| `license-name` | string | None | For `pkg`, `rpm` | License name used by package formats. Single-line. |
+| `publisher` | string | None | For `deb`, `pkg` | Maintainer or packager. Single-line. |
 | `components` | table | Empty | No | Optional components. See [Components](components.md). |
-| `linux` | table | Empty | For Linux package formats | Shared fields, icons, desktop entries and actions. See [Linux settings](linux.md). |
+| `linux` | table | Empty | For Linux package formats | Identifier, icons, desktop entries and actions. See [Linux settings](linux.md). |
 | `install` | table | Empty | No | Extra files. See [Install files](install.md). |
 | `formats` | table | Empty | No | Per-format options. See [Format sections](formats.md). |
 | `tests` | table | Off | No | Cargo test gate. See [Tests](#tests). |
+
+Blank metadata values count as unset. `description-short`, `homepage`, `license-name` and
+`publisher` must be single-line. `description-long` can contain several lines.
 
 ## `app-name`
 
 `app-name` overrides the package name from `Cargo.toml` in user-facing output. A blank value counts as
 unset.
 
+## Packaging metadata
+
+Package formats read their metadata from root keys. They do not read it from `Cargo.toml`
+automatically. Use [interpolation](interpolation.md) when you want to copy values from Cargo.
+
+```toml
+app-name = "Example App"
+description-short = "Example desktop application"
+description-long = "Example desktop application with a small settings window"
+homepage = "https://example.com/myapp"
+license-name = "MIT"
+publisher = "Example Dev <dev@example.com>"
+```
+
+- `description-short` is the package summary. It also supplies the default desktop `Comment`.
+- `description-long` is the long description used by `deb` and `rpm`.
+- `homepage` is used as `Homepage:` in deb, `url=` in pkg and `URL:` in rpm.
+- `license-name` is used by `pkg` and `rpm`.
+- `publisher` is used as the deb maintainer and the pkg packager. In rpm it is the optional
+  `Vendor:` value.
+
+Each format requires a different subset. See the [format guides](../formats/index.md).
+
 ## Linux fields
 
-The shared Linux fields live in `[linux]`:
+The `[linux]` table holds the identifier, icons, desktop entries and actions. See
+[Linux settings](linux.md).
 
 ```toml
 [linux]
 identifier = "com.example.myapp"
-description-long = "Example desktop application with a small settings window"
-categories = "Utility;Development;"
+
+[linux.desktop]
+Categories = ["Utility"]
 ```
 
 - `identifier` becomes the `.desktop` filename and icon basename. Use one safe filename component:
   ASCII letters, digits, `.`, `_` or `-`, not `.` or `..`.
-- `description-long` is used by `deb` and `rpm`.
-- `categories` is the default `Categories=` value in generated desktop files.
+- There is no `linux.categories` key. Set `Categories` under `[linux.desktop]` when you need it.
 
 ## Tests
 
@@ -58,13 +91,19 @@ for one build.
 
 ```toml
 app-name = "Example App"
+description-short = "Example desktop application"
+description-long = "Example desktop application with a small settings window"
+homepage = "https://example.com/myapp"
+license-name = "MIT"
+publisher = "Example Dev <dev@example.com>"
 
 [linux]
 identifier = "com.example.myapp"
-description-long = "Example desktop application"
-categories = "Utility"
+
+[linux.desktop]
+Categories = ["Utility"]
 ```
 
-This is enough for `deb`, `pkg` and `rpm`, as long as your `Cargo.toml` contains the fields those
-formats need. `appimage` also needs at least one icon and a non-empty `Icon=` value in the final
-desktop entry.
+This supplies the metadata needed by `deb`, `pkg` and `rpm`. `Cargo.toml` still needs a convertible
+package name, and `pkg` also needs a convertible version. `appimage` also needs at least one icon and
+a non-empty `Icon=` value in the final desktop entry.

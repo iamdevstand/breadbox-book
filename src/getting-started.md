@@ -17,7 +17,7 @@ Breadbox `0.0.x` is alpha software. The CLI and config format can change between
 ## Install Breadbox
 
 ```text
-cargo install breadbox --version 0.0.1-alpha.1 --locked
+cargo install breadbox --version 0.0.1-alpha.2 --locked
 ```
 
 Check that the command is available:

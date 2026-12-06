@@ -16,6 +16,10 @@ Breadbox stages generated files before install files. If an install file targets
 already staged, the build fails unless you set `force = true`. `force` replaces staged files, but it
 does not replace a directory with a file or a file with a directory.
 
+Recursive install directory sources must not contain symbolic links. Breadbox rejects the build with
+a clear error instead of copying or following them. A symlink used as the top-level `source` path is
+resolved to its target.
+
 Breadbox removes the leading `/` from `destination` when it places the file in the package:
 
 ```text

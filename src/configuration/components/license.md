@@ -21,7 +21,7 @@ at:
 
 | Format | Destination |
 | --- | --- |
-| `rpm` | `usr/share/licenses/<package-name>/<filename>` |
+| `rpm` | `usr/share/licenses/<rpm-package-name>/<filename>` |
 | `appimage` | `<filename>` at the AppDir root |
 | `deb` | `usr/share/doc/<deb-package-name>/copyright` |
 | `pkg` | `usr/share/licenses/<pkg-package-name>/<filename>` |

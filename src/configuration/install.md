@@ -9,7 +9,7 @@ Add extra files under `[install.linux.files.<id>]`, where `<id>` is any identifi
 | `recursive` | bool | `false` | Copy a directory recursively. Directory sources are always recursive. |
 | `force` | bool | `false` | Replace an already staged file. File and directory type conflicts still fail. |
 | `role` | enum | `data` | `data`, `license`, `copyright`, `doc` or `config`. |
-| `mode` | string | None | Octal mode with an optional `0o` prefix, up to `0o7777`. Files only. |
+| `mode` | string | None | Octal mode with an optional `0o` prefix, up to `0o7777`. Exact for a single file; for a recursive install, execute bits follow the source unless `mode` sets them. |
 | `formats` | array of strings | All applicable | Restrict the file to the listed formats. |
 
 Breadbox stages generated files before install files. If an install file targets a path that is
@@ -37,6 +37,55 @@ destination = "/usr/share/myapp/data.txt"  ->  usr/share/myapp/data.txt
 | `config` | `DEBIAN/conffiles` for deb, `%config(noreplace)` for rpm, `backup=()` for pkg. |
 
 In rpm, data files installed below `/usr/share/licenses/` are also written as `%license`.
+
+## Modes
+
+Breadbox normalizes staged permissions so packages do not inherit arbitrary source modes, such as
+`0777` from a Windows or WSL source tree. Without an override:
+
+| Content | Mode |
+| --- | --- |
+| Installed binary | `0755` |
+| Generated desktop file | `0644` |
+| Icons | `0644` |
+| License files | `0644` |
+| Other install files | `0755` if the source has an execute bit, otherwise `0644` |
+| Directories | `0755` |
+
+The install-file default follows Debian's `dh_fixperms`: any execute bit means the file is
+executable, so it becomes `0755`. Otherwise it becomes `0644`. These defaults also drop group and
+other write bits.
+
+Set `mode` to override the file mode. For a single file, `mode` is exact. For a recursive install,
+`mode` sets the permission bits for every copied file, while execute bits follow the source unless
+`mode` includes execute bits:
+
+| Source file | `mode` | Installed mode |
+| --- | --- | --- |
+| non-executable | None | `0644` |
+| executable | None | `0755` |
+| non-executable | `0640` | `0640` |
+| executable | `0640` | `0750` |
+| any | `0755` | `0755` |
+
+With `0640` above, execute bits are added wherever the base mode grants read access. Include
+execute bits in `mode` to force them on every file in the tree.
+
+```toml
+[install.linux.files.resources]
+source = "assets/resources"
+destination = "/usr/share/myapp/resources"
+mode = "0640"
+```
+
+Directories are always `0755`, so packaged trees stay traversable. To remove execute bits from a
+specific file, install it as a separate non-recursive entry with an exact `mode`.
+
+Precedence: an explicit `mode` overrides the built-in default. The binary, desktop file, icons and
+component licenses use the defaults above and cannot be overridden through install files.
+
+Modes above `0o777` are accepted but trigger a warning, because setuid, setgid and sticky bits
+rarely belong in packaged files. Breadbox honors them, but distribution tooling may strip them.
 
 ## Examples
 

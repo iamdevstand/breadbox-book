@@ -27,6 +27,9 @@ Required root keys:
 
 `homepage` is also required when `namcap = true`.
 
+The optional `linux.epoch` is written as `epoch=` in the generated `PKGBUILD` and included in the
+artifact filename.
+
 Set `[linux] identifier` as shown in [Linux settings](../configuration/linux.md), then add options
 under `[formats.pkg]`.
 
@@ -48,4 +51,10 @@ Install files with `role = "config"` are added to the package backup list. See
 
 ```text
 <name>-<version>-1-<pkg-arch>.pkg.tar.zst
+```
+
+When `linux.epoch` is set, it appears in the filename after the package name:
+
+```text
+<name>-<epoch>:<version>-1-<pkg-arch>.pkg.tar.zst
 ```

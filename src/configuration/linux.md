@@ -1,13 +1,14 @@
 # Linux settings
 
-The `[linux]` table holds the identifier, icons, desktop entries and actions used by Linux package
-formats. Breadbox checks them when you select `deb`, `pkg`, `rpm` or `appimage`.
+The `[linux]` table holds the identifier, package epoch, icons, desktop entries and actions used by
+Linux package formats. The selected format determines which fields are needed.
 
 ## Shared fields
 
 | Key | Description |
 | --- | --- |
 | `identifier` | Safe filename component used for the desktop file and icon names. |
+| `epoch` | Optional positive package epoch for `deb`, `pkg` and `rpm`. A value of `0` counts as unset. |
 
 Packaging metadata such as `description-short`, `description-long`, `homepage`, `license-name` and
 `publisher` lives at the root of the config. See [Root keys](root.md).

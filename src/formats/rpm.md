@@ -20,6 +20,8 @@ Required root keys:
 | `description-long` | Long description. May contain several lines. |
 | `license-name` | Used as `License:`. Single-line. |
 
+The optional `linux.epoch` value is emitted as `Epoch:`. A value of `0` counts as unset.
+
 Set `[linux] identifier` as shown in [Linux settings](../configuration/linux.md), then add options
 under `[formats.rpm]`.
 
@@ -43,3 +45,5 @@ The Cargo version becomes the RPM version. A suffix after the first `-` becomes 
 ```text
 myapp-0.1.0-1.<dist>.x86_64.rpm
 ```
+
+When `linux.epoch` is set, it is included in the package metadata but not in the filename.

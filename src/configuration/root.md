@@ -14,7 +14,7 @@ metadata keys depend on the formats you select. See [Linux settings](linux.md) a
 | `license-name` | string | None | For `pkg`, `rpm` | License name used by package formats. Single-line. |
 | `publisher` | string | None | For `deb`, `pkg` | Maintainer or packager. Single-line. |
 | `components` | table | Empty | No | Optional components. See [Components](components.md). |
-| `linux` | table | Empty | For Linux package formats | Identifier, icons, desktop entries and actions. See [Linux settings](linux.md). |
+| `linux` | table | Empty | For Linux package formats | Identifier, epoch, icons, desktop entries and actions. See [Linux settings](linux.md). |
 | `install` | table | Empty | No | Extra files. See [Install files](install.md). |
 | `formats` | table | Empty | No | Per-format options. See [Format sections](formats.md). |
 | `tests` | table | Off | No | Cargo test gate. See [Tests](#tests). |
@@ -52,12 +52,13 @@ Each format requires a different subset. See the [format guides](../formats/inde
 
 ## Linux fields
 
-The `[linux]` table holds the identifier, icons, desktop entries and actions. See
+The `[linux]` table holds the identifier, package epoch, icons, desktop entries and actions. See
 [Linux settings](linux.md).
 
 ```toml
 [linux]
 identifier = "com.example.myapp"
+epoch = 1
 
 [linux.desktop]
 Categories = ["Utility"]
@@ -65,6 +66,8 @@ Categories = ["Utility"]
 
 - `identifier` becomes the `.desktop` filename and icon basename. Use one safe filename component:
   ASCII letters, digits, `.`, `_` or `-`, not `.` or `..`.
+- `epoch` is the optional positive package epoch for `deb`, `pkg` and `rpm`. A value of `0` counts as
+  unset.
 - There is no `linux.categories` key. Set `Categories` under `[linux.desktop]` when you need it.
 
 ## Tests

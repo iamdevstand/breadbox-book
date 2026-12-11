@@ -51,6 +51,7 @@ enabled = false
 
 [linux]
 # identifier = "com.example.myapp"
+# epoch = 1
 
 [linux.icons]
 

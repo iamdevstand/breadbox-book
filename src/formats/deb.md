@@ -21,6 +21,9 @@ Required root keys:
 | `description-long` | Long description. May contain several lines. |
 | `publisher` | Used as `Maintainer:`. Single-line. |
 
+The optional `linux.epoch` is prefixed to the control file `Version:` as `<epoch>:<version>`. It does
+not appear in the artifact filename.
+
 Set `[linux] identifier` as shown in [Linux settings](../configuration/linux.md), then add options
 under `[formats.deb]`.
 
@@ -43,7 +46,8 @@ Install files with `role = "config"` are listed in `DEBIAN/conffiles`. See
 
 ## Output
 
-Breadbox converts `-` in the Cargo version to `~` for Debian. The artifact is named:
+Breadbox converts `-` in the Cargo version to `~` for Debian. When `linux.epoch` is set, the control
+file `Version:` becomes `<epoch>:<version>`. The artifact filename omits the epoch and is named:
 
 ```text
 <deb-package-name>_<debian-version>_<deb-arch>.deb

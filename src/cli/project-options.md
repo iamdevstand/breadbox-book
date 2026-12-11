@@ -12,11 +12,11 @@ breadbox init --config config/breadbox.toml
 | Option | Default | Available on | Description |
 | --- | --- | --- | --- |
 | `-p`, `--project-root <PATH>` | Current directory | `build`, `doctor`, `info`, `init` | Your project root. |
-| `--manifest-path <PATH>` | `Cargo.toml` in the project root | `build`, `doctor`, `info` | Your `Cargo.toml`. |
+| `--manifest-path <PATH>` | `Cargo.toml` in the project root | `build`, `doctor`, `info`, `init` | Your `Cargo.toml`. |
 | `--config <PATH>` | `breadbox.toml` in the project root | `build`, `doctor`, `info`, `init` | Config file to read or create. |
 
-`init` does not read `Cargo.toml`, so it does not accept `--manifest-path`. `completions` does not load
-a project and accepts none of these options.
+`init` reads `Cargo.toml` when it exists. An explicit `--manifest-path` must exist. `completions` does
+not load a project and accepts none of these options.
 
 ## Path resolution
 
@@ -28,4 +28,4 @@ a project and accepts none of these options.
 
 For `build`, `doctor` and `info`, an explicit `--config` path must exist. If you pass no config option
 and `breadbox.toml` is absent, those commands use built-in defaults. `init` can target a new path,
-creates parent directories as needed, and creates `breadbox.toml` when the default path is absent.
+creates parent directories as needed and writes a starter config when the target is absent.

@@ -27,7 +27,7 @@ Breadbox removes the leading `/` when it places files.
 - [Linux settings](linux.md): shared fields, icons, desktop entries and actions.
 - [Install files](install.md): extra files placed in packages.
 - [Format sections](formats.md): `[formats.<name>]` options.
-- [Interpolation](interpolation.md): `${config:}`, `${manifest:}` and `${build:}` tokens.
+- [Interpolation](interpolation.md): `${config:}`, `${manifest:}`, `${build:}` and `${var:}` tokens.
 
 ## Complete default configuration
 

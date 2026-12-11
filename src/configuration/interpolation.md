@@ -9,6 +9,7 @@ values from Cargo or from the config itself.
 | `config` | A dotted path into the original config. |
 | `manifest` | Fields from your `Cargo.toml` and selected binary. |
 | `build` | Resolved project and build paths. |
+| `var` | A value from the root `[variables]` table. |
 
 ## Whole values and embedded tokens
 
@@ -53,6 +54,27 @@ Add a conversion after the key to change the inserted type.
 ```toml
 description-long = "${manifest:authors|str}"
 ```
+
+## `[variables]` and `${var:...}`
+
+Define reusable values in a root `[variables]` table and reference them with `${var:key}`. The table
+must be a table. Values can be any TOML value, including scalars, arrays and tables.
+
+```toml
+publisher = "Built by ${var:company}"
+description-short = "${var:tagline}"
+
+[variables]
+company = "Devstand"
+app = "${manifest:package-name}"
+tagline = "${var:app} link manager"
+```
+
+Variables are expanded only when referenced. They can reference other variables and any other
+interpolation namespace. Cycles are an error.
+
+The `variables` table is removed before Breadbox parses the config, so it is not a config key. Use
+`${var:...}` instead of `${config:variables...}`.
 
 ## Escaping
 

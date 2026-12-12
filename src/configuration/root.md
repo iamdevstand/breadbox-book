@@ -16,7 +16,7 @@ metadata keys depend on the formats you select. See [Linux settings](linux.md) a
 | `components` | table | Empty | No | Optional components. See [Components](components.md). |
 | `linux` | table | Empty | For Linux package formats | Identifier, epoch, icons, desktop entries and actions. See [Linux settings](linux.md). |
 | `install` | table | Empty | No | Extra files. See [Install files](install.md). |
-| `formats` | table | Empty | No | Per-format options. See [Format sections](formats.md). |
+| `formats` | table | Empty | No | Allowed formats and per-format options. See [Format sections](formats.md). |
 | `tests` | table | Off | No | Cargo test gate. See [Tests](#tests). |
 
 Blank metadata values count as unset. `description-short`, `homepage`, `license-name` and

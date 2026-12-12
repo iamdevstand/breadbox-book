@@ -27,6 +27,9 @@ breadbox doctor -f appimage
 Unknown formats and formats not supported on your host are errors. Breadbox lists the formats
 supported on this host and may suggest a close match when a format name is misspelled.
 
+Projects can restrict the selectable set with `formats.allowed` in the config. See
+[Format sections](../configuration/formats.md).
+
 ## Architecture mapping
 
 | Breadbox | `raw` | `deb` | `pkg` | `rpm` | `appimage` |

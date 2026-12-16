@@ -66,8 +66,17 @@ enabled = false
 
 [formats.deb]
 extra-depends = []
+pre-depends = []
+recommends = []
+suggests = []
+enhances = []
+conflicts = []
+breaks = []
+provides = []
+replaces = []
 shlibdeps = true
 # section = "utils"
+# priority = "optional"
 
 [formats.pkg]
 extra-depends = []

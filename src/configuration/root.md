@@ -45,8 +45,7 @@ publisher = "Example Dev <dev@example.com>"
 - `description-long` is the long description used by `deb` and `rpm`.
 - `homepage` is used as `Homepage:` in deb, `url=` in pkg and `URL:` in rpm.
 - `license-name` is used by `pkg` and `rpm`.
-- `publisher` is used as the deb maintainer and the pkg packager. In rpm it is the optional
-  `Vendor:` value.
+- `publisher` is used as the deb maintainer, the pkg packager and the rpm `Packager:` value.
 
 Each format requires a different subset. See the [format guides](../formats/index.md).
 

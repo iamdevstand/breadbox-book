@@ -75,6 +75,14 @@ namcap = false
 
 [formats.rpm]
 extra-requires = []
+provides = []
+conflicts = []
+obsoletes = []
+recommends = []
+suggests = []
+supplements = []
+enhances = []
+# vendor = "Example Dev"
 
 [formats.raw]
 

@@ -26,7 +26,7 @@ select that format. Unknown keys or wrong value types in any section are errors.
 | [`deb`](../formats/deb.md) | Debian options. |
 | [`pkg`](../formats/pkg.md) | Arch package options. |
 | [`rpm`](../formats/rpm.md) | RPM options. |
-| [`appimage`](../formats/appimage.md) | No options. |
+| [`appimage`](../formats/appimage.md) | AppImage options. |
 
 ```toml
 [formats.raw]

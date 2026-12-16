@@ -87,6 +87,8 @@ enhances = []
 [formats.raw]
 
 [formats.appimage]
+libraries = []
+exclude-libraries = []
 
 [tests]
 mode = "off"

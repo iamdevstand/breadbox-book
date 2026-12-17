@@ -80,6 +80,11 @@ shlibdeps = true
 
 [formats.pkg]
 extra-depends = []
+optdepends = []
+provides = []
+conflicts = []
+replaces = []
+pkgrel = "1"
 namcap = false
 
 [formats.rpm]

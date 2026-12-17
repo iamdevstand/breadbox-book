@@ -36,11 +36,24 @@ under `[formats.pkg]`.
 | Option | Default | Description |
 | --- | --- | --- |
 | `extra-depends` | `[]` | Extra package dependencies. Keep entries on one line and use only ASCII letters, digits and `@ . _ + - < = > :`. |
+| `optdepends` | `[]` | Optional dependencies. Each entry is one PKGBUILD `optdepends` string (for example `ffmpeg: media support`). Keep entries on one line. |
+| `provides` | `[]` | Package names/capabilities this package provides. Keep entries on one line. |
+| `conflicts` | `[]` | Packages that conflict with this package. Keep entries on one line. |
+| `replaces` | `[]` | Packages replaced by this package. Keep entries on one line. |
+| `pkgrel` | `"1"` | PKGBUILD/package release number. Must be a positive integer release like `1` or `1.1` (no leading zeros). |
 | `namcap` | `false` | Analyze the built package with `namcap`. [`breadbox doctor`](../cli/doctor.md) also checks for `namcap` when this is enabled. |
+
+Breadbox trims empty relation entries, removes duplicate values and only emits non-empty relation
+arrays in the generated `PKGBUILD`.
 
 ```toml
 [formats.pkg]
 extra-depends = ["glibc", "bash"]
+optdepends = ["ffmpeg: media support"]
+provides = ["myapp"]
+conflicts = ["myapp-old"]
+replaces = ["myapp-old"]
+pkgrel = "1"
 namcap = true
 ```
 
@@ -50,11 +63,11 @@ Install files with `role = "config"` are added to the package backup list. See
 ## Output
 
 ```text
-<name>-<version>-1-<pkg-arch>.pkg.tar.zst
+<name>-<version>-<pkgrel>-<pkg-arch>.pkg.tar.zst
 ```
 
 When `linux.epoch` is set, it appears in the filename after the package name:
 
 ```text
-<name>-<epoch>:<version>-1-<pkg-arch>.pkg.tar.zst
+<name>-<epoch>:<version>-<pkgrel>-<pkg-arch>.pkg.tar.zst
 ```

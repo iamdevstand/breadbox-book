@@ -1,7 +1,7 @@
 # Format guides
 
-Breadbox supports `raw`, `deb`, `pkg`, `rpm` and `appimage`. `raw` works on any host. The other four
-require Linux.
+Breadbox supports `raw`, `deb`, `pkg`, `rpm`, `appimage` and `inno`. `raw` works on any host.
+`deb`, `pkg`, `rpm` and `appimage` require Linux. `inno` requires Windows.
 
 | Format | Host | Host tools | Config section |
 | --- | --- | --- | --- |
@@ -9,7 +9,8 @@ require Linux.
 | [`deb`](deb.md) | Linux | `dpkg-shlibdeps`, `dpkg-deb` | `[formats.deb]` |
 | [`pkg`](pkg.md) | Linux | `makepkg`, `fakeroot`, optional `namcap` | `[formats.pkg]` |
 | [`rpm`](rpm.md) | Linux | `rpmbuild` | `[formats.rpm]` |
-| [`appimage`](appimage.md) | Linux | `wget`, `sha256sum` | None |
+| [`appimage`](appimage.md) | Linux | `wget`, `sha256sum` | `[formats.appimage]` |
+| [`inno`](inno.md) | Windows | Inno Setup compiler (`ISCC`) | `[formats.inno]` |
 
 Package names vary by distribution. Install the equivalent packages if a hint does not apply.
 
@@ -32,19 +33,21 @@ Projects can restrict the selectable set with `formats.allowed` in the config. S
 
 ## Architecture mapping
 
-| Breadbox | `raw` | `deb` | `pkg` | `rpm` | `appimage` |
-| --- | --- | --- | --- | --- | --- |
-| `x86` | `x86` | `i386` | `i686` | `i686` | `i386` |
-| `x86_64` | `x86_64` | `amd64` | `x86_64` | `x86_64` | `x86_64` |
-| `arm` | `arm` | `armhf` | `armv7h` | `armv7hl` | `armhf` |
-| `aarch64` | `aarch64` | `arm64` | `aarch64` | `aarch64` | `aarch64` |
+| Breadbox | `raw` | `deb` | `pkg` | `rpm` | `appimage` | `inno` |
+| --- | --- | --- | --- | --- | --- | --- |
+| `x86` | `x86` | `i386` | `i686` | `i686` | `i386` | `x86` |
+| `x86_64` | `x86_64` | `amd64` | `x86_64` | `x86_64` | `x86_64` | `x64` |
+| `arm` | `arm` | `armhf` | `armv7h` | `armv7hl` | `armhf` | `arm32` |
+| `aarch64` | `aarch64` | `arm64` | `aarch64` | `aarch64` | `aarch64` | `arm64` |
 
 ## Shared config
 
 Linux package formats share the settings in [Root keys](../configuration/root.md),
 [Linux settings](../configuration/linux.md), [Install files](../configuration/install.md)
-and [Components](../configuration/components.md). Each guide below covers only what is unique to
-that format.
+and [Components](../configuration/components.md). Windows package formats share
+[Root keys](../configuration/root.md), [Windows settings](../configuration/windows.md),
+[Install files](../configuration/install.md) and [Components](../configuration/components.md).
+Each guide below covers only what is unique to that format.
 
 ## Output files
 

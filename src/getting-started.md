@@ -66,8 +66,8 @@ dist/
 └── myapp_0.1.0_x86_64
 ```
 
-The exact name follows your package name, version and architecture. On Windows, the artifact ends in
-`.exe`. At this point your setup works:
+The exact name follows your package name, version and architecture. On Windows, a `raw` artifact ends
+in `.exe`. At this point your setup works:
 
 ```text
 my-app/
@@ -84,6 +84,7 @@ your `PATH`. If `doctor` says `cargo` is missing, check the `PATH` in the shell 
 
 ## Next steps
 
-Linux package metadata lives in `breadbox.toml`. `Cargo.toml` supplies the package name, version and
+Package metadata lives in `breadbox.toml`. `Cargo.toml` supplies the package name, version and
 optional interpolation values. Start with the [worked example](worked-example.md),
-[Root keys](configuration/root.md) and [Linux settings](configuration/linux.md).
+[Root keys](configuration/root.md), [Linux settings](configuration/linux.md) and
+[Windows settings](configuration/windows.md).

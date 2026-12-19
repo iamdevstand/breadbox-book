@@ -25,6 +25,7 @@
     - [License](configuration/components/license.md)
     - [Browser registration](configuration/components/browser-registration.md)
   - [Linux settings](configuration/linux.md)
+  - [Windows settings](configuration/windows.md)
   - [Install files](configuration/install.md)
   - [Format sections](configuration/formats.md)
   - [Interpolation](configuration/interpolation.md)
@@ -37,6 +38,7 @@
   - [pkg](formats/pkg.md)
   - [rpm](formats/rpm.md)
   - [appimage](formats/appimage.md)
+  - [inno](formats/inno.md)
 
 -----------
 

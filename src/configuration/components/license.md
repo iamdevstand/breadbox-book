@@ -1,10 +1,10 @@
 # License component
 
-`[components.license]` adds a license file to Linux packages.
+`[components.license]` adds a license file to packages.
 
 | Property | Value |
 | --- | --- |
-| Supported formats | Linux package formats: `deb`, `pkg`, `rpm`, `appimage` |
+| Supported formats | Linux package formats and Windows package formats (`inno`) |
 
 | Key | Type | Default | Description |
 | --- | --- | --- | --- |
@@ -15,9 +15,10 @@
 license-file = "LICENSE"
 ```
 
-When you select a Linux package format, the path must be non-blank and name an existing file.
-Relative paths use the project root. Absolute paths are used as written. Breadbox places the license
-at:
+When a supported package format is selected, the path must be non-blank and name an existing file.
+Relative paths use the project root. Absolute paths are used as written.
+
+Breadbox places the license at:
 
 | Format | Destination |
 | --- | --- |
@@ -25,5 +26,9 @@ at:
 | `appimage` | `<filename>` at the AppDir root |
 | `deb` | `usr/share/doc/<deb-package-name>/copyright` |
 | `pkg` | `usr/share/licenses/<pkg-package-name>/<filename>` |
+| `inno` | `<filename>` in the app install directory (`{app}`) |
 
 `raw` builds do not include the license component.
+
+For Inno Setup, this installs the license file. To show a license page in the installer wizard,
+also set `[formats.inno] license-file` (or the same path) as documented in [inno](../../formats/inno.md).

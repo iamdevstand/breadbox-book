@@ -27,6 +27,7 @@ select that format. Unknown keys or wrong value types in any section are errors.
 | [`pkg`](../formats/pkg.md) | Arch package options. |
 | [`rpm`](../formats/rpm.md) | RPM options. |
 | [`appimage`](../formats/appimage.md) | AppImage options. |
+| [`inno`](../formats/inno.md) | Inno Setup options. |
 
 ```toml
 [formats.raw]

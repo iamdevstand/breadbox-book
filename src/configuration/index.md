@@ -10,22 +10,24 @@ Strings can contain `${namespace:key}` tokens with optional type conversions. Se
 [Interpolation](interpolation.md).
 
 Which keys you need depends on the formats you select. A `raw`-only build needs no extra config.
-Linux package formats need `identifier` in `[linux]`. The `deb`, `pkg` and `rpm` formats also need
-packaging metadata at the root. Some of that metadata is required only by specific formats. See the
-[format guides](../formats/index.md).
+Linux package formats need `identifier` in `[linux]`. Windows package formats need `app-id` in
+`[windows]`. The `deb`, `pkg` and `rpm` formats also need packaging metadata at the root. Some of
+that metadata is required only by specific formats. See the [format guides](../formats/index.md).
 
 ## Path rules
 
 Absolute paths are used as written. Relative paths are joined to the absolute project root, even when
-the config file is elsewhere. Install destinations are absolute virtual paths inside the package.
-Breadbox removes the leading `/` when it places files.
+the config file is elsewhere. Linux install destinations are absolute virtual paths inside the
+package. Breadbox removes the leading `/` when it places Linux files. Windows install destinations
+are relative paths under the app install directory.
 
 ## Chapters
 
 - [Root keys](root.md): top-level fields and test settings.
 - [Components](components.md): license files and browser registration.
 - [Linux settings](linux.md): shared fields, icons, desktop entries and actions.
-- [Install files](install.md): extra files placed in packages.
+- [Windows settings](windows.md): Windows app ID and icon.
+- [Install files](install.md): extra files and Windows registry entries.
 - [Format sections](formats.md): allowed formats and `[formats.<name>]` options.
 - [Interpolation](interpolation.md): `${config:}`, `${manifest:}`, `${build:}` and `${var:}` tokens.
 
@@ -58,6 +60,10 @@ enabled = false
 [linux.desktop]
 
 [linux.desktop.actions]
+
+[windows]
+# app-id = "00000000-0000-0000-0000-000000000000"
+# icon = "assets/app-icon.ico"
 
 [install]
 
@@ -103,6 +109,12 @@ enhances = []
 [formats.appimage]
 libraries = []
 exclude-libraries = []
+
+[formats.inno]
+# license-file = "LICENSE"
+# wizard-image = "assets/wizard-image.bmp"
+# wizard-small-image = "assets/wizard-small.bmp"
+changes-environment = false
 
 [tests]
 mode = "off"

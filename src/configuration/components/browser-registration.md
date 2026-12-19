@@ -1,22 +1,23 @@
 # Browser registration component
 
-`[components.browser-registration]` registers the app as an HTTP/HTTPS handler in the generated
-desktop entry.
+`[components.browser-registration]` registers the app as an HTTP/HTTPS handler.
 
 | Property | Value |
 | --- | --- |
-| Supported formats | Linux package formats: `deb`, `pkg`, `rpm`, `appimage` |
+| Supported formats | Linux package formats and Windows package formats (`inno`) |
 
 | Key | Type | Default | Description |
 | --- | --- | --- | --- |
-| `enabled` | bool | `false` | Registers the app as an HTTP/HTTPS handler in the desktop entry. |
+| `enabled` | bool | `false` | Registers the app as an HTTP/HTTPS handler. |
 
 ```toml
 [components.browser-registration]
 enabled = true
 ```
 
-When enabled, Breadbox adds these desktop values:
+## Linux desktop entry
+
+When enabled for Linux package formats, Breadbox adds these desktop values:
 
 | Entry | Value |
 | --- | --- |
@@ -27,3 +28,11 @@ Component entries are applied first. A string under `[linux.desktop]` replaces a
 An array appends to it and removes duplicates. Keep `%u` when you replace `Exec`. Include the
 HTTP/HTTPS scheme handlers yourself when you replace `MimeType` with a string. See
 [Linux settings](../linux.md).
+
+## Windows registry
+
+When enabled for Windows package formats, Breadbox writes the registry entries needed for a browser
+candidate (`StartMenuInternet` capabilities, `http`/`https` URL associations, `.htm`/`.html` file
+associations and the ProgID command/icon entries).
+
+The command uses the installed Windows executable and passes `"%1"`.

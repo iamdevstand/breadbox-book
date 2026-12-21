@@ -32,6 +32,19 @@ changes-environment = true
 
 Relative paths use the project root. Absolute paths are used as written.
 
+## Install scope
+
+Set `[windows] install-scope` as shown in [Windows settings](../configuration/windows.md).
+
+| Value | Default folder | Privileges |
+| --- | --- | --- |
+| `choose` | `{autopf}` | Lowest by default. Users may elevate in the installer. |
+| `user` | `{userpf}` | Lowest. |
+| `machine` | `{autopf}` | Administrator. |
+
+With `choose`, Inno Setup emits `PrivilegesRequiredOverridesAllowed=dialog`. Fixed `user` and
+`machine` installs do not offer that override.
+
 Windows install files and registry entries are included in the installer. See
 [Install files](../configuration/install.md). Components that support Windows packages are also
 applied.

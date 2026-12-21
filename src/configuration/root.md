@@ -16,7 +16,7 @@ See [Linux settings](linux.md), [Windows settings](windows.md) and the
 | `publisher` | string | None | For `deb`, `pkg` | Maintainer or packager. Single-line. |
 | `components` | table | Empty | No | Optional components. See [Components](components.md). |
 | `linux` | table | Empty | For Linux package formats | Identifier, epoch, icons, desktop entries and actions. See [Linux settings](linux.md). |
-| `windows` | table | Empty | For Windows package formats | App ID and icon. See [Windows settings](windows.md). |
+| `windows` | table | Empty | For Windows package formats | App ID, icon, install scope and shortcuts. See [Windows settings](windows.md). |
 | `install` | table | Empty | No | Extra files and registry entries. See [Install files](install.md). |
 | `formats` | table | Empty | No | Allowed formats and per-format options. See [Format sections](formats.md). |
 | `tests` | table | Off | No | Cargo test gate. See [Tests](#tests). |
@@ -73,13 +73,15 @@ Categories = ["Utility"]
 
 ## Windows fields
 
-The `[windows]` table holds the Windows app ID and installer icon. See
-[Windows settings](windows.md).
+The `[windows]` table holds the Windows app ID, installer icon, install scope and shortcut toggles.
+See [Windows settings](windows.md).
 
 ```toml
 [windows]
 app-id = "1f6d5a18-040d-4f35-a8c1-5aca9cb928ea"
 icon = "assets/app-icon.ico"
+install-scope = "choose"
+allow-desktop-shortcut = true
 ```
 
 ## Tests

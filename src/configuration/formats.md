@@ -28,6 +28,7 @@ select that format. Unknown keys or wrong value types in any section are errors.
 | [`rpm`](../formats/rpm.md) | RPM options. |
 | [`appimage`](../formats/appimage.md) | AppImage options. |
 | [`inno`](../formats/inno.md) | Inno Setup options. |
+| [`wix`](../formats/wix.md) | WiX MSI options. |
 
 ```toml
 [formats.raw]

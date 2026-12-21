@@ -137,16 +137,43 @@ Windows package formats use `[install.windows.files.<id>]`.
 | Key | Type | Default | Description |
 | --- | --- | --- | --- |
 | `source` | string | Required | File or directory to copy. Relative paths use the project root. |
-| `destination` | string | Required | Relative path under the app install directory (`{app}` in Inno Setup). Cannot be absolute and cannot contain `.` or `..`. |
+| `destination` | string | Required | Relative path under the app install directory (`{app}` in Inno Setup, `APPLICATIONFOLDER` in WiX). Cannot be absolute and cannot contain `.` or `..`. |
 | `recursive` | bool | `false` | Copy a directory recursively. Directory sources are always recursive. |
 | `force` | bool | `false` | Replace an already planned install entry when the format allows it. |
 | `formats` | array of strings | All applicable | Restrict the file to the listed Windows formats. |
+| `feature` | string | None | Attach the file to a Windows installer feature. Must reference a defined feature. |
 
 ```toml
 [install.windows.files.third-party-licenses]
 source = "about.md"
 destination = "LICENSES.md"
 ```
+
+### Windows features
+
+Define selectable installer features under `[install.windows.features.<id>]`.
+
+| Key | Type | Default | Description |
+| --- | --- | --- | --- |
+| `title` | string | Required | Feature title shown by the installer. Single-line. |
+| `description` | string | None | Optional feature description. Single-line. |
+| `default` | bool | `false` | Whether the feature starts selected. |
+
+```toml
+[install.windows.features.docs]
+title = "Documentation"
+description = "Offline documentation"
+default = true
+
+[install.windows.files.manual]
+source = "docs/manual.pdf"
+destination = "docs/manual.pdf"
+feature = "docs"
+```
+
+Feature IDs must start with an ASCII letter or `_` and contain only ASCII letters, digits or `_`.
+Matching is case-insensitive. Reserved IDs `not`, `and` and `or` are rejected. Files and registry
+entries without `feature` are always installed.
 
 ## Windows registry entries
 
@@ -160,6 +187,7 @@ Windows package formats can also declare registry entries under `[install.window
 | `value` | string or table | Required | Literal value text, or an installed-path object. |
 | `kind` | string | `string` | `string`, `expand-string`, `dword`, `qword`, `binary`, or `none`. |
 | `flags` | array of strings | `[]` | Registry flags. Names currently follow Inno Setup flag names (for example `uninsdeletevalue`). |
+| `feature` | string | None | Attach the entry to a Windows installer feature. Must reference a defined feature. |
 
 Use an installed-path object when the value points to an installed file:
 

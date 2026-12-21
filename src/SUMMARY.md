@@ -39,6 +39,7 @@
   - [rpm](formats/rpm.md)
   - [appimage](formats/appimage.md)
   - [inno](formats/inno.md)
+  - [wix](formats/wix.md)
 
 -----------
 

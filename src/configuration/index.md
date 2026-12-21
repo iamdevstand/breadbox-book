@@ -26,8 +26,8 @@ are relative paths under the app install directory.
 - [Root keys](root.md): top-level fields and test settings.
 - [Components](components.md): license files and browser registration.
 - [Linux settings](linux.md): shared fields, icons, desktop entries and actions.
-- [Windows settings](windows.md): Windows app ID and icon.
-- [Install files](install.md): extra files and Windows registry entries.
+- [Windows settings](windows.md): Windows app ID, icon, install scope and shortcuts.
+- [Install files](install.md): extra files, Windows features and registry entries.
 - [Format sections](formats.md): allowed formats and `[formats.<name>]` options.
 - [Interpolation](interpolation.md): `${config:}`, `${manifest:}`, `${build:}` and `${var:}` tokens.
 
@@ -64,6 +64,9 @@ enabled = false
 [windows]
 # app-id = "00000000-0000-0000-0000-000000000000"
 # icon = "assets/app-icon.ico"
+install-scope = "choose"
+allow-desktop-shortcut = false
+allow-start-menu-shortcut = true
 
 [install]
 
@@ -115,6 +118,11 @@ exclude-libraries = []
 # wizard-image = "assets/wizard-image.bmp"
 # wizard-small-image = "assets/wizard-small.bmp"
 changes-environment = false
+
+[formats.wix]
+# license-file = "LICENSE.rtf"
+# banner-image = "assets/wix-banner.png"
+# dialog-image = "assets/wix-dialog.png"
 
 [tests]
 mode = "off"

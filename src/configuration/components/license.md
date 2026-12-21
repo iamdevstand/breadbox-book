@@ -4,7 +4,7 @@
 
 | Property | Value |
 | --- | --- |
-| Supported formats | Linux package formats and Windows package formats (`inno`) |
+| Supported formats | Linux package formats and Windows package formats |
 
 | Key | Type | Default | Description |
 | --- | --- | --- | --- |
@@ -27,8 +27,12 @@ Breadbox places the license at:
 | `deb` | `usr/share/doc/<deb-package-name>/copyright` |
 | `pkg` | `usr/share/licenses/<pkg-package-name>/<filename>` |
 | `inno` | `<filename>` in the app install directory (`{app}`) |
+| `wix` | `<filename>` in the app install directory (`APPLICATIONFOLDER`) |
 
 `raw` builds do not include the license component.
 
 For Inno Setup, this installs the license file. To show a license page in the installer wizard,
 also set `[formats.inno] license-file` (or the same path) as documented in [inno](../../formats/inno.md).
+
+For WiX, this installs the license file. To show a license page in the MSI wizard, also set
+`[formats.wix] license-file` (or the same path) as documented in [wix](../../formats/wix.md).

@@ -4,7 +4,7 @@
 
 | Property | Value |
 | --- | --- |
-| Supported formats | Linux package formats and Windows package formats (`inno`) |
+| Supported formats | Linux package formats and Windows package formats |
 
 | Key | Type | Default | Description |
 | --- | --- | --- | --- |

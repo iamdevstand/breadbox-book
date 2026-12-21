@@ -36,7 +36,8 @@ breadbox build --format raw,deb
 breadbox build -f raw -f rpm
 ```
 
-Breadbox supports `raw`, `deb`, `pkg`, `rpm`, `appimage` and `inno`. See [Format guides](../formats/index.md).
+Breadbox supports `raw`, `deb`, `pkg`, `rpm`, `appimage`, `inno` and `wix`. See
+[Format guides](../formats/index.md).
 
 ## Tests
 

@@ -1,26 +1,17 @@
 # rpm
 
-`rpm` builds an RPM package with `rpmbuild`. It is available only on Linux. See the
-[format overview](index.md) for tools and architecture names.
+`rpm` builds an RPM package with `rpmbuild`. See [Format overview](index.md) for host/tools and
+architecture mapping.
 
-## Project requirements
+## Requirements
 
 | Field | Requirement |
 | --- | --- |
-| `package.name` | ASCII letters are lowercased. `_` becomes `-`. Use letters, digits, `.`, `+` and `-`. The first character is a letter or digit. |
-| `package.version` | Used as the RPM version. A suffix after the first `-` becomes the release. |
+| `package.name` | Convertible to an RPM package name: ASCII letters lowercased, `_` becomes `-`; allowed chars are letters, digits, `.`, `+`, `-`; first char is a letter or digit. |
+| `package.version` | Used as RPM version; a suffix after the first `-` becomes the release. |
+| Config | `description-short`, `description-long`, `license-name` are required. |
 
 ## Config
-
-Required root keys:
-
-| Key | Description |
-| --- | --- |
-| `description-short` | Package summary. Used as `Summary:`. |
-| `description-long` | Long description. May contain several lines. |
-| `license-name` | Used as `License:`. Single-line. |
-
-The optional `linux.epoch` value is emitted as `Epoch:`. A value of `0` counts as unset.
 
 Set `[linux] identifier` as shown in [Linux settings](../configuration/linux.md), then add options
 under `[formats.rpm]`.
@@ -35,36 +26,32 @@ under `[formats.rpm]`.
 | `suggests` | `[]` | `Suggests:` lines. |
 | `supplements` | `[]` | `Supplements:` lines. |
 | `enhances` | `[]` | `Enhances:` lines. |
-| `vendor` | None | Optional `Vendor:` value. Single-line. |
-
-Relation lists accept RPM relation clauses. Keep each entry on one line. The root `publisher` value
-is emitted as `Packager:`. Breadbox passes these clauses to `rpmbuild` as-is, so RPM macros can
-expand and malformed clauses fail the build. `rpmbuild` automatically generates `Requires:` entries
-from packaged ELF files, so use `extra-requires` only for manual additions.
+| `vendor` | Unset | Optional `Vendor:` value (single-line). |
 
 ```toml
 [formats.rpm]
 extra-requires = ["bash", "ca-certificates"]
-provides = ["myapp"]
 vendor = "Example Dev"
 ```
 
-Install-file roles control the generated file list. See [Install files](../configuration/install.md).
+## Behavior
 
-## Directories
+- Relation clauses are kept one per line and passed through to `rpmbuild` as-is (RPM macros can
+  expand; malformed clauses fail the build). `rpmbuild` also auto-generates `Requires:` from ELF
+  files; use `extra-requires` only for manual additions.
+- Root `publisher` is emitted as `Packager:`.
+- `linux.epoch` is emitted as `Epoch:` (value `0` counts as unset) and is not included in the
+  filename.
+- Install-file role handling is documented in [Linux files](../install/linux/files.md).
+- RPM file lists contain only files (no `%dir` entries), so packages do not claim directory
+  ownership.
+- License placement is defined by the [License component](../components/license.md).
 
-RPM file lists contain only files. Breadbox does not add `%dir` entries, so packages do not claim
-ownership of directories. See [Install files](../configuration/install.md).
+## Output
 
-## Version and output
-
-The Cargo version becomes the RPM version. A suffix after the first `-` becomes the release:
-`0.1.0-beta.1` produces version `0.1.0` and release `0.beta.1`. Without a suffix, the release is `1`.
-There is no separate release option, so use the Cargo version to control both values. `rpmbuild`
-chooses the exact filename, including any `.<dist>.` part:
+The Cargo version becomes RPM version/release: `0.1.0-beta.1` -> version `0.1.0`, release
+`0.beta.1`. Without a suffix, release is `1`. `rpmbuild` chooses the final filename, with an optional `%{?dist}` suffix from the build host (for example `.fc44`):
 
 ```text
-myapp-0.1.0-1.<dist>.x86_64.rpm
+<name>-<version>-<release><dist?>.<rpm-arch>.rpm
 ```
-
-When `linux.epoch` is set, it is included in the package metadata but not in the filename.

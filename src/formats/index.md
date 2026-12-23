@@ -1,17 +1,19 @@
 # Format guides
 
-Breadbox supports `raw`, `deb`, `pkg`, `rpm`, `appimage`, `inno` and `wix`. `raw` works on any host.
-`deb`, `pkg`, `rpm` and `appimage` require Linux. `inno` and `wix` require Windows.
+This page is the canonical format matrix. Per-format pages document only format-specific
+requirements, options and behavior.
 
-| Format | Host | Host tools | Config section |
-| --- | --- | --- | --- |
-| [`raw`](raw.md) | Any | `cargo` | None |
-| [`deb`](deb.md) | Linux | `dpkg-shlibdeps`, `dpkg-deb` | `[formats.deb]` |
-| [`pkg`](pkg.md) | Linux | `makepkg`, `fakeroot`, optional `namcap` | `[formats.pkg]` |
-| [`rpm`](rpm.md) | Linux | `rpmbuild` | `[formats.rpm]` |
-| [`appimage`](appimage.md) | Linux | `wget`, `sha256sum` | `[formats.appimage]` |
-| [`inno`](inno.md) | Windows | Inno Setup compiler (`ISCC`) | `[formats.inno]` |
-| [`wix`](wix.md) | Windows | WiX CLI and UI extension (`wix`) | `[formats.wix]` |
+## Supported formats
+
+| Format | Host | Host tools | Install target | Config section |
+| --- | --- | --- | --- | --- |
+| [`raw`](raw.md) | Any | `cargo` | None | `[formats.raw]` (no options) |
+| [`deb`](deb.md) | Linux | `dpkg-shlibdeps` (default), `dpkg-deb` | `linux` | `[formats.deb]` |
+| [`pkg`](pkg.md) | Linux | `makepkg`, `fakeroot`, optional `namcap` | `linux` | `[formats.pkg]` |
+| [`rpm`](rpm.md) | Linux | `rpmbuild` | `linux` | `[formats.rpm]` |
+| [`appimage`](appimage.md) | Linux | `wget`, `sha256sum` | `linux` | `[formats.appimage]` |
+| [`inno`](inno.md) | Windows | Inno Setup compiler (`ISCC`) | `windows` | `[formats.inno]` |
+| [`wix`](wix.md) | Windows | WiX CLI and `WixToolset.UI.wixext` (`wix`) | `windows` | `[formats.wix]` |
 
 Package names vary by distribution. Install the equivalent packages if a hint does not apply.
 
@@ -27,9 +29,9 @@ breadbox doctor -f appimage
 ```
 
 Unknown formats and formats not supported on your host are errors. Breadbox lists the formats
-supported on this host and may suggest a close match when a format name is misspelled.
+supported on this host and may suggest a close match for a misspelled name.
 
-Projects can restrict the selectable set with `formats.allowed` in the config. See
+Projects can restrict the selectable set with `formats.allowed`. See
 [Format sections](../configuration/formats.md).
 
 ## Architecture mapping
@@ -43,12 +45,15 @@ Projects can restrict the selectable set with `formats.allowed` in the config. S
 
 ## Shared config
 
-Linux package formats share the settings in [Root keys](../configuration/root.md),
-[Linux settings](../configuration/linux.md), [Install files](../configuration/install.md)
-and [Components](../configuration/components.md). Windows package formats share
+In this book, "Linux formats" means `deb`, `pkg`, `rpm` and `appimage`, and "Windows formats" means
+`inno` and `wix`.
+
+Linux formats share [Root keys](../configuration/root.md),
+[Linux settings](../configuration/linux.md), [Install](../install/index.md) and
+[Components](../components/index.md). Windows formats share
 [Root keys](../configuration/root.md), [Windows settings](../configuration/windows.md),
-[Install files](../configuration/install.md) and [Components](../configuration/components.md).
-Each guide below covers only what is unique to that format.
+[Install](../install/index.md) and [Components](../components/index.md).
+Format pages cover only format-specific details.
 
 ## Output files
 

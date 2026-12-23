@@ -21,14 +21,29 @@
 
 - [Overview](configuration/index.md)
   - [Root keys](configuration/root.md)
-  - [Components](configuration/components.md)
-    - [License](configuration/components/license.md)
-    - [Browser registration](configuration/components/browser-registration.md)
   - [Linux settings](configuration/linux.md)
   - [Windows settings](configuration/windows.md)
-  - [Install files](configuration/install.md)
   - [Format sections](configuration/formats.md)
   - [Interpolation](configuration/interpolation.md)
+
+# Install
+
+- [Overview](install/index.md)
+  - [Linux files](install/linux/files.md)
+  - [Windows](install/windows/index.md)
+    - [Files](install/windows/files.md)
+    - [Features](install/windows/features.md)
+    - [Registry](install/windows/registry.md)
+    - [Environment](install/windows/environment.md)
+
+# Components
+
+- [Overview](components/index.md)
+  - [License](components/license.md)
+  - [Browser registration](components/browser-registration.md)
+  - [Completions](components/completions.md)
+  - [Third-party licenses](components/third-party-licenses.md)
+  - [Add to PATH](components/add-to-path.md)
 
 # Formats
 

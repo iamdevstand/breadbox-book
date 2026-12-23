@@ -4,7 +4,7 @@
 
 | Property | Value |
 | --- | --- |
-| Supported formats | Linux package formats and Windows package formats |
+| Supported formats | Linux formats and Windows formats. Not supported by `raw`. |
 
 | Key | Type | Default | Description |
 | --- | --- | --- | --- |
@@ -17,7 +17,7 @@ enabled = true
 
 ## Linux desktop entry
 
-When enabled for Linux package formats, Breadbox adds these desktop values:
+When enabled on Linux formats, Breadbox adds these desktop values:
 
 | Entry | Value |
 | --- | --- |
@@ -27,11 +27,11 @@ When enabled for Linux package formats, Breadbox adds these desktop values:
 Component entries are applied first. A string under `[linux.desktop]` replaces a component value.
 An array appends to it and removes duplicates. Keep `%u` when you replace `Exec`. Include the
 HTTP/HTTPS scheme handlers yourself when you replace `MimeType` with a string. See
-[Linux settings](../linux.md).
+[Linux settings](../configuration/linux.md).
 
 ## Windows registry
 
-When enabled for Windows package formats, Breadbox writes the registry entries needed for a browser
+When enabled for Windows formats, Breadbox writes the registry entries needed for a browser
 candidate (`StartMenuInternet` capabilities, `http`/`https` URL associations, `.htm`/`.html` file
 associations and the ProgID command/icon entries).
 

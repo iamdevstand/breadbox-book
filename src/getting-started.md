@@ -12,7 +12,7 @@ Breadbox `0.0.x` is alpha software. The CLI and config format can change between
 | Rust 1.88 or newer | Install with [rustup](https://rustup.rs). Cargo comes with Rust. |
 | Installed Breadbox CLI | Install it with Cargo in the next step. It must be on your `PATH`. |
 | One buildable binary | If your package has several buildable binaries, set `package.default-run` in your `Cargo.toml`. See [`breadbox info`](cli/info.md). |
-| No extra tools for `raw` | `cargo` is enough for the first artifact. Other formats need host tools. |
+| No extra tools for `raw` | `cargo` is enough for the first artifact. Other formats may need host tools. |
 
 ## Install Breadbox
 

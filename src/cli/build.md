@@ -27,17 +27,15 @@ This command accepts [Project options](project-options.md). Put them after the c
 ## Format selection
 
 At least one format is required. `-f` and `--format` accept comma-separated values, several values
-after one flag or repeated flags. Repeated names are used once. Unknown formats and formats not
-supported on your host are errors. The error lists the formats supported on this host and may
-suggest a close match for a misspelled format name.
+after one flag or repeated flags. Repeated names are used once. Unknown formats, host-unsupported
+formats and formats disallowed by config are errors.
 
 ```text
 breadbox build --format raw,deb
 breadbox build -f raw -f rpm
 ```
 
-Breadbox supports `raw`, `deb`, `pkg`, `rpm`, `appimage`, `inno` and `wix`. See
-[Format guides](../formats/index.md).
+See [Format guides](../formats/index.md) for supported formats and naming.
 
 ## Tests
 

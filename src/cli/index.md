@@ -17,7 +17,7 @@ Use `-h`/`--help` for command help, `-V`/`--version` for the version and `help [
 with a specific command.
 
 Commands that use project paths accept [Project options](project-options.md). Put those options after
-the command name. `init` accepts only the path options it needs, and `completions` accepts none.
+the command name. `init` accepts only the path options it needs. `completions` accepts none.
 
 ## Exit behavior
 

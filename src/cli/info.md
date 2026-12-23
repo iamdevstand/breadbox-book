@@ -25,7 +25,7 @@ Both options feed `${build:...}` interpolation, so they can also change other co
 ## Output
 
 The output starts with the header `breadbox project info` and is grouped into sections. Fields with
-no value and empty lists print `<none>`; `package` is omitted entirely when it matches `name`.
+no value. Empty lists print `<none>`. `package` is omitted entirely when it matches `name`.
 
 | Section | Fields |
 | --- | --- |

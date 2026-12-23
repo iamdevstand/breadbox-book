@@ -1,11 +1,11 @@
 # inno
 
-`inno` builds a Windows installer with Inno Setup. It is available only on Windows. See the
-[format overview](index.md) for tools and architecture names.
+`inno` builds a Windows installer with Inno Setup. See [Format overview](index.md) for host/tools
+and architecture mapping.
 
-## Project requirements
+## Requirements
 
-- One buildable binary or `package.default-run` in your `Cargo.toml`.
+- One buildable binary, or `package.default-run` in `Cargo.toml`.
 - `[windows] app-id` must be set to a GUID.
 
 ## Config
@@ -17,37 +17,43 @@ Add options under `[formats.inno]`:
 
 | Option | Default | Description |
 | --- | --- | --- |
-| `license-file` | Unset | Path to a license file shown on the installer license page. The file must exist. |
-| `wizard-image` | Unset | Wizard image file passed to Inno Setup (`WizardImageFile`). |
-| `wizard-small-image` | Unset | Small wizard image file passed to Inno Setup (`WizardSmallImageFile`). |
+| `license-file` | Unset | License file shown on the installer license page. The file must exist when set. |
+| `wizard-image` | Unset | Wizard image file (`WizardImageFile`). |
+| `wizard-small-image` | Unset | Small wizard image file (`WizardSmallImageFile`). |
 | `changes-environment` | `false` | Emit `ChangesEnvironment=yes`. |
 
 ```toml
 [formats.inno]
 license-file = "LICENSE"
-wizard-image = "assets/wizard-image.bmp"
-wizard-small-image = "assets/wizard-small.bmp"
 changes-environment = true
 ```
 
 Relative paths use the project root. Absolute paths are used as written.
 
-## Install scope
+## Behavior
 
-Set `[windows] install-scope` as shown in [Windows settings](../configuration/windows.md).
+- Install scope follows `[windows] install-scope`:
 
-| Value | Default folder | Privileges |
-| --- | --- | --- |
-| `choose` | `{autopf}` | Lowest by default. Users may elevate in the installer. |
-| `user` | `{userpf}` | Lowest. |
-| `machine` | `{autopf}` | Administrator. |
+  | Value | Default folder | Privileges |
+  | --- | --- | --- |
+  | `choose` | `{autopf}` | Lowest by default; user may elevate. Emits `PrivilegesRequiredOverridesAllowed=dialog`. |
+  | `user` | `{userpf}` | Lowest. |
+  | `machine` | `{autopf}` | Administrator. |
 
-With `choose`, Inno Setup emits `PrivilegesRequiredOverridesAllowed=dialog`. Fixed `user` and
-`machine` installs do not offer that override.
-
-Windows install files and registry entries are included in the installer. See
-[Install files](../configuration/install.md). Components that support Windows packages are also
-applied.
+- Windows install files, features, registry entries, environment entries and supported components
+  are included. See [Install](../install/index.md) and
+  [Components](../components/index.md).
+- Files can target any Windows install root (`root`) and be scoped by `condition` when
+  `install-scope = "choose"`. Install roots map to Inno Setup constants such as `{app}`, `{userdocs}`,
+  `{userprofile}`, `{localappdata}`, `{userappdata}`, `{autopf}`, `{autocf}` and `{commonappdata}`.
+  Features become Inno Setup `[Components]` entries. Files and registry entries reference them with
+  `Components:`.
+- Registry kinds supported: `string`, `expand-string`, `dword`, `qword`, `binary` and `none`. All
+  registry flags are supported.
+- Environment entries emit custom Pascal code and set `ChangesEnvironment=yes` automatically.
+  `changes-environment` is still available to set it explicitly.
+- `license-file` here controls the installer license page. The [License component](../components/license.md)
+  controls installing the license file into `{app}`.
 
 ## Output
 
@@ -55,5 +61,5 @@ applied.
 <package-name>_<version>_setup.exe
 ```
 
-Breadbox writes the installer to `--out-dir` (default: `<project-root>/dist`). It also writes a
-generated `setup.iss` in the build temp directory.
+Breadbox writes the installer to `--out-dir` and a generated `setup.iss` in the build temp
+directory.

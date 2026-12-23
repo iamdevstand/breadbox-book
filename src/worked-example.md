@@ -34,9 +34,10 @@ license = "MIT"
 authors = ["Example Dev <dev@example.com>"]
 ```
 
-All three package formats need a convertible package name, and `pkg` needs a convertible version.
-Breadbox reads package metadata from root config keys. This example fills those keys from `Cargo.toml`
-with interpolation. Because the package has one binary, you do not need `package.default-run`.
+The `deb`, `pkg` and `rpm` formats in this example need convertible package naming (and `pkg` needs a
+convertible version). Breadbox reads package metadata from root config keys. This example fills them
+from `Cargo.toml` with interpolation. Because the package has one binary, you do not need
+`package.default-run`.
 
 ## `breadbox.toml`
 
@@ -80,11 +81,10 @@ extra-requires = ["ca-certificates"]
 extra-depends = ["ca-certificates"]
 ```
 
-The root metadata supplies the package summaries, long descriptions, homepage, license name and
-publisher used by `deb`, `pkg` and `rpm`. The icon is needed by `appimage`. With the default desktop
-file, it also gives `deb`, `pkg` and `rpm` a non-empty `Icon=` value. The license is placed where each
-format expects it and the README is installed only for the three package formats. Use
-`--force-config` if you need to overwrite an existing config.
+The root metadata supplies the packaging fields required by the selected Linux formats.
+The icon satisfies AppImage and gives the generated desktop entry an `Icon=` value. The license is
+placed by the [License component](components/license.md). The README is installed only for the
+selected package formats. Use `--force-config` if you need to overwrite an existing config.
 
 ## Check, inspect and build
 
@@ -111,14 +111,14 @@ dist/
 ├── myapp_0.1.0_x86_64.AppImage
 ├── myapp_0.1.0_amd64.deb
 ├── myapp-0.1.0-1-x86_64.pkg.tar.zst
-└── myapp-0.1.0-1.<dist>.x86_64.rpm
+└── myapp-0.1.0-1<dist?>.x86_64.rpm
 ```
 
-`rpmbuild` chooses the RPM filename, so the `.<dist>.` part depends on the build host and can be empty.
-Exact naming rules are in the [format guides](formats/index.md).
+`rpmbuild` chooses the RPM filename, so the optional `%{?dist}` suffix (for example `.fc44`) depends on the build host.
+Exact naming rules are in the [RPM guide](formats/rpm.md).
 
 ## Next steps
 
-- Add [install files](configuration/install.md) for data your app needs at runtime.
+- Add [install files](install/index.md) for data your app needs at runtime.
 - Add [extra dependencies](configuration/formats.md) when shared-library detection misses something.
 - Use [interpolation](configuration/interpolation.md) to avoid repeating the version or package name.

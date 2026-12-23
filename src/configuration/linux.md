@@ -1,7 +1,7 @@
 # Linux settings
 
 The `[linux]` table holds the identifier, package epoch, icons, desktop entries and actions used by
-Linux package formats. The selected format determines which fields are needed.
+Linux formats. The selected format determines which fields are needed.
 
 ## Shared fields
 
@@ -33,9 +33,9 @@ scalable = "icons/app.svg"
 128x128 = "icons/app-128.png"
 ```
 
-Breadbox adds `Icon=<identifier>` when you configure at least one icon. `appimage` needs at least one
-icon and a non-empty `Icon` value in the final desktop entry. If no `scalable` icon is set, Breadbox
-uses the largest configured icon.
+Breadbox adds `Icon=<identifier>` when you configure at least one icon. If no `scalable` icon is
+set, Breadbox uses the largest configured icon. Some formats have extra icon requirements. See the
+[format guides](../formats/index.md).
 
 ## `[linux.desktop]`
 
@@ -73,7 +73,7 @@ Breadbox writes these defaults when you do not override them:
 
 There is no default `Categories` value. Set `Categories` under `[linux.desktop]`.
 
-Component entries are applied first. See [Browser registration](components/browser-registration.md).
+Component entries are applied first. See [Browser registration](../components/browser-registration.md).
 
 ### Desktop actions
 

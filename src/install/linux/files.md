@@ -1,11 +1,6 @@
-# Install files
+# Linux files
 
-Add extra files under `[install.<target>.files.<id>]`, where `<target>` is an install target such as
-`linux` or `windows` and `<id>` is any identifier you choose.
-
-## Linux install files
-
-Linux package formats use `[install.linux.files.<id>]`.
+Linux formats use `[install.linux.files.<id>]` to add extra files to the package.
 
 | Key | Type | Default | Description |
 | --- | --- | --- | --- |
@@ -31,19 +26,31 @@ Breadbox removes the leading `/` from `destination` when it places the file in t
 destination = "/usr/share/myapp/data.txt"  ->  usr/share/myapp/data.txt
 ```
 
-### Roles
+## Roles
 
-| Role | Effect |
+`role` applies to Linux install files (`[install.linux.files.<id>]`). Windows install files do not
+use roles. `raw` does not include install files.
+
+| Role | Meaning |
 | --- | --- |
 | `data` | Ordinary installed file. |
-| `license` | `%license` in rpm. Ordinary file elsewhere. |
-| `copyright` | `%license` in rpm. Ordinary file elsewhere. |
-| `doc` | `%doc` in rpm. Ordinary file elsewhere. |
-| `config` | `DEBIAN/conffiles` for deb, `%config(noreplace)` for rpm, `backup=()` for pkg. |
+| `license` | License file. |
+| `copyright` | Copyright file. |
+| `doc` | Documentation file. |
+| `config` | Configuration file that should be treated as user-editable config by the package manager. |
 
-In rpm, data files installed below `/usr/share/licenses/` are also written as `%license`.
+### Handling by format
 
-### Modes
+| Format | `data` | `license` / `copyright` | `doc` | `config` |
+| --- | --- | --- | --- | --- |
+| `deb` | Normal file | Normal file | Normal file | Listed in `DEBIAN/conffiles` |
+| `pkg` | Normal file | Normal file | Normal file | Added to PKGBUILD `backup=()` |
+| `rpm` | Normal file | Marked as `%license` | Marked as `%doc` | Marked as `%config(noreplace)` |
+| `appimage` | Normal file | Normal file | Normal file | Normal file |
+
+RPM also marks `data` files installed below `/usr/share/licenses/` as `%license`.
+
+## Modes
 
 Breadbox normalizes staged permissions so packages do not inherit arbitrary source modes, such as
 `0777` from a Windows or WSL source tree. Without an override:
@@ -92,7 +99,7 @@ component licenses use the defaults above and cannot be overridden through insta
 Modes above `0o777` are accepted but trigger a warning, because setuid, setgid and sticky bits
 rarely belong in packaged files. Breadbox honors them, but distribution tooling may strip them.
 
-### Examples
+## Examples
 
 ```toml
 [install.linux.files.manual]
@@ -114,7 +121,7 @@ install files. When you set it, only the listed formats receive the file.
 ### Extra desktop files
 
 Breadbox generates one main desktop entry at
-`/usr/share/applications/<linux.identifier>.desktop` for Linux package formats. Use install files to
+`/usr/share/applications/<linux.identifier>.desktop` for Linux formats. Use install files to
 add other `.desktop` files:
 
 ```toml
@@ -126,85 +133,5 @@ force = true
 
 Install files are staged after the generated entry, so an install file with the same destination
 can replace it when you set `force = true`. Breadbox does not validate desktop files supplied this
-way. For AppImage builds,
-Breadbox passes that path to `linuxdeploy`. If you replace the generated entry, keep its `Icon` value
-aligned with `[linux.desktop]`.
-
-## Windows install files
-
-Windows package formats use `[install.windows.files.<id>]`.
-
-| Key | Type | Default | Description |
-| --- | --- | --- | --- |
-| `source` | string | Required | File or directory to copy. Relative paths use the project root. |
-| `destination` | string | Required | Relative path under the app install directory (`{app}` in Inno Setup, `APPLICATIONFOLDER` in WiX). Cannot be absolute and cannot contain `.` or `..`. |
-| `recursive` | bool | `false` | Copy a directory recursively. Directory sources are always recursive. |
-| `force` | bool | `false` | Replace an already planned install entry when the format allows it. |
-| `formats` | array of strings | All applicable | Restrict the file to the listed Windows formats. |
-| `feature` | string | None | Attach the file to a Windows installer feature. Must reference a defined feature. |
-
-```toml
-[install.windows.files.third-party-licenses]
-source = "about.md"
-destination = "LICENSES.md"
-```
-
-### Windows features
-
-Define selectable installer features under `[install.windows.features.<id>]`.
-
-| Key | Type | Default | Description |
-| --- | --- | --- | --- |
-| `title` | string | Required | Feature title shown by the installer. Single-line. |
-| `description` | string | None | Optional feature description. Single-line. |
-| `default` | bool | `false` | Whether the feature starts selected. |
-
-```toml
-[install.windows.features.docs]
-title = "Documentation"
-description = "Offline documentation"
-default = true
-
-[install.windows.files.manual]
-source = "docs/manual.pdf"
-destination = "docs/manual.pdf"
-feature = "docs"
-```
-
-Feature IDs must start with an ASCII letter or `_` and contain only ASCII letters, digits or `_`.
-Matching is case-insensitive. Reserved IDs `not`, `and` and `or` are rejected. Files and registry
-entries without `feature` are always installed.
-
-## Windows registry entries
-
-Windows package formats can also declare registry entries under `[install.windows.registry.<id>]`.
-
-| Key | Type | Default | Description |
-| --- | --- | --- | --- |
-| `root` | string | `hka` | Registry root (`hkcr`, `hkcu`, `hklm`, `hka`, 32/64 variants, etc.). |
-| `subkey` | string | Required | Registry subkey path. |
-| `name` | string | Default value | Value name. Omit for the key default value. |
-| `value` | string or table | Required | Literal value text, or an installed-path object. |
-| `kind` | string | `string` | `string`, `expand-string`, `dword`, `qword`, `binary`, or `none`. |
-| `flags` | array of strings | `[]` | Registry flags. Names currently follow Inno Setup flag names (for example `uninsdeletevalue`). |
-| `feature` | string | None | Attach the entry to a Windows installer feature. Must reference a defined feature. |
-
-Use an installed-path object when the value points to an installed file:
-
-```toml
-[install.windows.registry.app-path]
-root = "hka"
-subkey = 'Software\Example\MyApp'
-name = "InstallPath"
-kind = "string"
-value = { base = "app", path = 'bin\myapp.exe' }
-
-[install.windows.registry.command]
-root = "hkcr"
-subkey = 'Software\Classes\MyApp\shell\open\command'
-kind = "string"
-value = { base = "app", path = 'bin\myapp.exe', args = '"%1"' }
-```
-
-`base` is `app`, `user-app-data` or `common-app-data`. `path` is relative and cannot contain `.`
-or `..`. Installed-path values are only valid for `string` and `expand-string` kinds.
+way. For AppImage builds, Breadbox passes that path to `linuxdeploy`. If you replace the generated
+entry, keep its `Icon` value aligned with `[linux.desktop]`.

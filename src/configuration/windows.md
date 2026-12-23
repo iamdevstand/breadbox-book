@@ -1,10 +1,10 @@
 # Windows settings
 
-The `[windows]` table configures Windows package formats.
+The `[windows]` table configures Windows formats.
 
 | Key | Type | Default | Required | Description |
 | --- | --- | --- | --- | --- |
-| `app-id` | string | None | For Windows package formats | Application GUID in `8-4-4-4-12` form. |
+| `app-id` | string | None | For Windows formats | Application GUID in `8-4-4-4-12` form. |
 | `icon` | string | None | No | Path to a `.ico` file used by the installer. See the format guides for requirements. |
 | `install-scope` | enum | `choose` | No | `choose`, `user`, or `machine`. |
 | `allow-desktop-shortcut` | bool | `false` | No | Create a desktop shortcut. |
@@ -41,5 +41,5 @@ The exact dialog, privilege behavior and install folder depend on the selected f
 ## Shortcuts
 
 `allow-start-menu-shortcut` and `allow-desktop-shortcut` control whether the installer creates
-shortcuts. Start menu shortcuts are enabled by default; desktop shortcuts are disabled by default.
+shortcuts. Start menu shortcuts are enabled by default. Desktop shortcuts are disabled by default.
 Each Windows format guide describes where shortcuts are placed.

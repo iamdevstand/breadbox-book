@@ -1,17 +1,20 @@
 # appimage
 
-`appimage` builds an AppImage for Linux. It requires at least one icon and uses `wget` and
-`sha256sum` to fetch and verify a pinned `linuxdeploy` helper. Breadbox caches the helper in the
-platform cache directory. The first build needs network access unless a verified helper is already
-cached. See the [format overview](index.md) for tools and architecture names.
+`appimage` builds a Linux AppImage. See [Format overview](index.md) for host/tools and architecture
+mapping.
 
-## Project requirements
+## Requirements
 
-- One buildable binary or `package.default-run` in your `Cargo.toml`.
+- One buildable binary, or `package.default-run` in `Cargo.toml`.
+- `[linux] identifier` is set.
+- At least one `[linux.icons]` entry is configured.
+- The final desktop entry has a non-empty `Icon` value (with default desktop config, adding an icon
+  is enough). If you set `Icon` yourself, it must match the selected preferred icon extension or
+  omit the extension.
 
 ## Config
 
-Set `[linux] identifier` and at least one icon. No additional root metadata is required.
+Add options under `[formats.appimage]`:
 
 | Option | Default | Description |
 | --- | --- | --- |
@@ -24,13 +27,14 @@ libraries = ["lib/libcustom.so"]
 exclude-libraries = ["libcuda.so*"]
 ```
 
-The final desktop entry must have a non-empty `Icon` value. With the default desktop file, adding an
-icon is enough. If you set `Icon` yourself, put it under `[linux.desktop]`. The `Icon` value must
-match the selected preferred icon extension or omit the extension. See
-[Linux settings](../configuration/linux.md).
+## Behavior
 
-Install files and the configured license are included in the AppImage. See
-[Install files](../configuration/install.md) and [Components](../configuration/components.md).
+- Breadbox uses `wget`/`sha256sum` to fetch and verify a pinned `linuxdeploy` helper. The helper is
+  cached in the platform cache directory. The first build needs network access unless a verified
+  helper is already cached.
+- Install files and configured components (including license) are included in the AppImage. See
+  [Linux files](../install/linux/files.md) and [Components](../components/index.md).
+- License placement is defined by the [License component](../components/license.md).
 
 ## Output
 

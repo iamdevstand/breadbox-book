@@ -41,4 +41,4 @@ python3 scripts/generate-sitemap.py
 
 ## License
 
-MIT. See `LICENSE`.
+MIT License - see [LICENSE](LICENSE) for full details.

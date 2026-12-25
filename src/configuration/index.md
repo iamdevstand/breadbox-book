@@ -80,4 +80,7 @@ allow-start-menu-shortcut = true
 
 [tests]
 mode = "off"
+
+[clippy]
+mode = "off"
 ```

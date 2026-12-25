@@ -32,7 +32,7 @@ no value. Empty lists print `<none>`. `package` is omitted entirely when it matc
 | `App` | `name`, optional `package`, `version` |
 | `Binary` | `binary`, `source`, `default run`, `default features`, `required features` |
 | `Host` | `formats` |
-| `Build` | `profile`, `tests`, `output dir`, `binary path` |
+| `Build` | `profile`, `tests`, `clippy`, `output dir`, `binary path` |
 | `Paths` | `project root`, `manifest`, `config` |
 
 ## Fields
@@ -50,6 +50,7 @@ no value. Empty lists print `<none>`. `package` is omitted entirely when it matc
 | `formats` | `Host` | Host-supported formats, sorted and printed as a comma-separated list. |
 | `profile` | `Build` | Cargo profile selected with `--profile`. |
 | `tests` | `Build` | Configured test mode. |
+| `clippy` | `Build` | Configured clippy mode. |
 | `output dir` | `Build` | Resolved output directory. |
 | `binary path` | `Build` | Resolved binary path for the selected profile. |
 | `project root` | `Paths` | Absolute project root. |

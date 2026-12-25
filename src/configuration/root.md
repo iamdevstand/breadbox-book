@@ -18,7 +18,8 @@ packaging metadata at the root. See [Linux settings](linux.md),
 | `windows` | table | Empty | For Windows formats | App ID, icon, install scope and shortcuts. See [Windows settings](windows.md). |
 | `install` | table | Empty | No | Extra files, Windows features, registry and environment entries. See [Install](../install/index.md). |
 | `formats` | table | Empty | No | Allowed formats and per-format options. See [Format sections](formats.md). |
-| `tests` | table | Off | No | Cargo test gate. See [Tests](#tests). |
+| `tests` | table | Off | No | Cargo test gate. See [Tests and clippy](#tests-and-clippy). |
+| `clippy` | table | Off | No | Cargo clippy gate. See [Tests and clippy](#tests-and-clippy). |
 
 Blank metadata values count as unset. `description-short`, `homepage`, `license-name` and
 `publisher` must be single-line. `description-long` can contain several lines.
@@ -81,25 +82,30 @@ install-scope = "choose"
 allow-desktop-shortcut = true
 ```
 
-## Tests
+## Tests and clippy
 
-By default, `build` does not run tests. Add `[tests]` and set `mode` to run `cargo test` before the
-binary build:
+By default, `build` does not run tests or clippy. Add `[tests]` and/or `[clippy]` and set `mode` to
+run gates before the binary build:
 
 ```toml
 [tests]
 mode = "warn"
+
+[clippy]
+mode = "block"
 ```
 
 | Mode | Behavior |
 | --- | --- |
-| `off` | Do not run tests. |
-| `warn` | Run tests and continue after a failure. |
-| `block` | Run tests and stop the build on failure. |
+| `off` | Do not run the step. |
+| `warn` | Run the step and continue after a failure. |
+| `block` | Run the step and stop the build on failure. |
 
-With no `[tests]` table or with an empty `[tests]` table, the mode is `off`. Set `mode = "warn"` or
-`mode = "block"` to enable the test gate. Use `breadbox build --tests <MODE>` to override the config
-for one build.
+`[tests]` runs `cargo test`. `[clippy]` runs `cargo clippy --all-targets -- -D warnings`.
+
+With no `[tests]`/`[clippy]` table or with an empty table, the mode is `off`. Set `mode = "warn"` or
+`mode = "block"` to enable a gate. Use `breadbox build --tests <MODE>` / `--clippy <MODE>` to
+override the config for one build.
 
 ## Minimal example
 

@@ -16,6 +16,7 @@ Builds the app for the selected formats and writes artifacts to `--out-dir`, whi
 | `--profile <NAME>` | `release` | Cargo profile used for the application binary. |
 | `--no-locked` | Off | Build without `--locked`. |
 | `--tests <MODE>` | From config, otherwise `off` | Override the test gate: `off`, `warn` or `block`. |
+| `--clippy <MODE>` | From config, otherwise `off` | Override the clippy gate: `off`, `warn` or `block`. |
 | `--keep-temp` | Off | Keep the temporary build directory. |
 | `--dry-run` | Off | Print the resolved summary without building. |
 
@@ -37,11 +38,12 @@ breadbox build -f raw -f rpm
 
 See [Format guides](../formats/index.md) for supported formats and naming.
 
-## Tests
+## Tests and clippy
 
-By default, `build` does not run tests. Add `[tests]` and set `mode` in `breadbox.toml` to run
-`cargo test` before the binary build. `off` skips tests, `warn` continues after a test failure and
-`block` stops the build. `--tests` overrides the configured mode. See
+By default, `build` does not run tests or clippy. Add `[tests]` and/or `[clippy]` and set `mode` in
+`breadbox.toml` to run `cargo test` and/or `cargo clippy --all-targets -- -D warnings` before the
+binary build. `off` skips the step, `warn` continues after a failure and `block` stops the build.
+`--tests` and `--clippy` override the configured modes. See
 [Root keys](../configuration/root.md).
 
 ## Summary
@@ -57,6 +59,7 @@ My App build config
   profile    release
   locked     yes
   tests      off
+  clippy     off
   keep-temp  no
 ```
 

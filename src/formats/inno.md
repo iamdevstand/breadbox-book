@@ -42,7 +42,8 @@ Relative paths use the project root. Absolute paths are used as written.
 
 - Windows install files, features, registry entries, environment entries and supported components
   are included. See [Install](../install/index.md) and
-  [Components](../components/index.md).
+  [Components](../components/index.md). Runtime dependency checks can block installer start when
+  required runtime dependencies are missing.
 - Files can target any Windows install root (`root`) and be scoped by `condition` when
   `install-scope = "choose"`. Install roots map to Inno Setup constants such as `{app}`, `{userdocs}`,
   `{userprofile}`, `{localappdata}`, `{userappdata}`, `{autopf}`, `{autocf}` and `{commonappdata}`.

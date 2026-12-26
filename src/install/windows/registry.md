@@ -12,6 +12,10 @@ Windows formats can declare registry entries under `[install.windows.registry.<i
 | `flags` | array of strings | `[]` | Registry flags (see below). |
 | `feature` | string | None | Attach the entry to a [Windows feature](features.md). Must reference a defined feature. |
 
+`hka` is a scope-dependent alias (`HKLM` for per-machine installs, `HKCU` for per-user installs). It
+is valid for registry values written by an installer. `hkcc` (`HKEY_CURRENT_CONFIG`) is also
+supported where the format allows it, but it cannot be used for runtime-dependency registry probes.
+
 Supported flags: `create-value-if-doesnt-exist`, `delete-key`, `delete-value`, `no-error`,
 `preserve-string-type`, `unins-delete-key`, `unins-delete-key-if-empty`, `unins-delete-value`.
 Compact Inno-style aliases (such as `uninsdeletevalue`) are also accepted. Format support can differ

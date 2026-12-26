@@ -44,6 +44,7 @@
   - [Completions](components/completions.md)
   - [Third-party licenses](components/third-party-licenses.md)
   - [Add to PATH](components/add-to-path.md)
+  - [Runtime dependencies](components/runtime-dependencies.md)
 
 # Formats
 

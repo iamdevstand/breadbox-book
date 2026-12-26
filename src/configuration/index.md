@@ -49,7 +49,7 @@ This shows the structure. Omit sections you don't need. For per-format options a
 [components.browser-registration]
 enabled = false
 
-# [components.completions] / [components.third-party-licenses] / [components.add-to-path]
+# [components.completions] / [components.third-party-licenses] / [components.add-to-path] / [components.runtime-dependencies]
 
 [linux]
 # identifier = "com.example.myapp"
